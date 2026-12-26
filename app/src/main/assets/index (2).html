@@ -1,0 +1,3328 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<title>ZTE Mesh Manager</title>
+<style>
+/* =========================================================
+   ZTE Mesh Manager — TP-Link Tether Inspired Light UI
+   ========================================================= */
+:root, html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f1f5f9;
+  --panel-tint: #edf7f8;
+  --line: #e6edf3;
+  --line-strong: #d3dee8;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+  --muted-2: #94a3b8;
+
+  /* Tether signature cyan-teal accents */
+  --accent: #00b0b9;
+  --accent-deep: #008c95;
+  --accent-sky: #0094c6;
+  --accent-soft: #e6f7f8;
+  --accent-border: #a7e3e6;
+  --accent-grad: linear-gradient(135deg, #00c0b8 0%, #0099c7 100%);
+  --blue: #0096a1;
+
+  --green: #059669;
+  --green-soft: #ecfdf5;
+  --green-border: #a7f3d0;
+  --sky: #0284c7;
+  --sky-soft: #f0f9ff;
+  --sky-border: #bae6fd;
+  --orange: #b45309;
+  --orange-soft: #fffbeb;
+  --orange-border: #fde68a;
+  --red: #e11d48;
+  --red-soft: #fff1f2;
+  --red-border: #fecdd3;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-float: 0 10px 28px rgba(15, 23, 42, 0.09);
+  --shadow-cta: 0 6px 16px rgba(0, 166, 180, 0.24);
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --nav-bg: rgba(255, 255, 255, 0.97);
+  --map-bg: #f6f9fb;
+  --map-dot: #d6e2ec;
+  --connector: #00aeb8;
+  --connector-arrow-fill: #ffffff;
+  --connector-arrow-stroke: #008c95;
+  --radius-card: 18px;
+  --radius-sm: 12px;
+  --chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --search-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1420;
+  --surface: #141f30;
+  --panel: #141f30;
+  --panel2: #1c2b42;
+  --panel-tint: #102a36;
+  --line: #243449;
+  --line-strong: #324662;
+  --text: #eef4ff;
+  --text-2: #cbd8eb;
+  --muted: #8fa3bd;
+  --muted-2: #647b96;
+
+  --accent: #22d3d1;
+  --accent-deep: #2dd4bf;
+  --accent-sky: #38bdf8;
+  --accent-soft: #10323c;
+  --accent-border: #1d5b68;
+  --accent-grad: linear-gradient(135deg, #0ea5a4 0%, #0284c7 100%);
+  --blue: #2dd4bf;
+
+  --green: #34d399;
+  --green-soft: #102c24;
+  --green-border: #1f5c47;
+  --sky: #38bdf8;
+  --sky-soft: #10293d;
+  --sky-border: #1f4f73;
+  --orange: #fbbf24;
+  --orange-soft: #2e2412;
+  --orange-border: #66501f;
+  --red: #fb7185;
+  --red-soft: #311720;
+  --red-border: #70283c;
+  --purple: #c084fc;
+  --purple-soft: #271a3a;
+  --purple-border: #5b3787;
+
+  --shadow-sm: none;
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.25);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-cta: 0 6px 18px rgba(14, 165, 164, 0.28);
+  --header-bg: rgba(12, 20, 32, 0.92);
+  --nav-bg: rgba(17, 26, 40, 0.96);
+  --map-bg: #101927;
+  --map-dot: #263850;
+  --connector: #2dd4bf;
+  --connector-arrow-fill: #0c1420;
+  --connector-arrow-stroke: #5eead4;
+  --chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238fa3bd' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --search-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%238fa3bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+}
+
+html[data-theme="amoled"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #080808;
+  --panel: #0a0a0a;
+  --panel2: #141414;
+  --panel-tint: #091d1f;
+  --line: #222222;
+  --line-strong: #333333;
+  --text: #f5f5f5;
+  --text-2: #d4d4d8;
+  --muted: #a1a1aa;
+  --muted-2: #71717a;
+
+  --accent: #22d3d1;
+  --accent-deep: #2dd4bf;
+  --accent-sky: #38bdf8;
+  --accent-soft: #0a2629;
+  --accent-border: #164e55;
+  --accent-grad: linear-gradient(135deg, #0ea5a4 0%, #0284c7 100%);
+  --blue: #2dd4bf;
+
+  --green: #34d399;
+  --green-soft: #071e16;
+  --green-border: #164e3a;
+  --sky: #38bdf8;
+  --sky-soft: #081c2b;
+  --sky-border: #15405f;
+  --orange: #fbbf24;
+  --orange-soft: #1d1607;
+  --orange-border: #523d13;
+  --red: #fb7185;
+  --red-soft: #210d12;
+  --red-border: #5e1f2f;
+
+  --shadow-sm: none;
+  --shadow-card: none;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.75);
+  --shadow-cta: none;
+  --header-bg: rgba(0, 0, 0, 0.94);
+  --nav-bg: rgba(0, 0, 0, 0.96);
+  --map-bg: #050505;
+  --map-dot: #1f1f1f;
+  --connector: #2dd4bf;
+  --connector-arrow-fill: #000000;
+  --connector-arrow-stroke: #5eead4;
+  --chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --search-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14.5px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  min-height: 100vh;
+}
+
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.65; cursor: default; }
+
+/* ---------------- Sticky App Header ---------------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.top-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 11px;
+  background: var(--accent-grad);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgba(0, 166, 180, 0.25);
+}
+
+.brand-logo svg { width: 20px; height: 20px; }
+
+.brand-meta { min-width: 0; }
+
+.brand {
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  line-height: 1.2;
+}
+
+.app-version {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 1.5px 6.5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--orange);
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-border);
+  border-radius: 999px;
+  padding: 5px 9px;
+  max-width: 42%;
+  text-align: center;
+  line-height: 1.2;
+  flex: 0 0 auto;
+}
+
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: 0 0 6px;
+}
+
+.pill.status-online {
+  color: var(--green);
+  background: var(--green-soft);
+  border-color: var(--green-border);
+}
+
+.pill.status-online::before {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.pill.status-stale, .pill.status-empty {
+  color: var(--orange);
+  background: var(--orange-soft);
+  border-color: var(--orange-border);
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.65; }
+}
+
+/* ---------------- Main Container & Pages ---------------- */
+.wrap {
+  padding: 14px 14px 8px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.page { display: none; }
+.page.active {
+  display: block;
+  animation: pageIn 0.18s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- Tether-style Hero Network Card ---------------- */
+.hero {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 18px 16px 16px;
+  margin: 0 0 12px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent-grad);
+  opacity: 0.9;
+}
+
+.hero.is-stale::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.hero.is-empty::before { background: linear-gradient(90deg, #cbd5e1, #94a3b8); opacity: 0.6; }
+
+.tether-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.td-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  min-width: 58px;
+}
+
+.td-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.td-circle svg { width: 21px; height: 21px; }
+
+.hero.is-online .td-circle {
+  border-color: var(--accent-border);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+}
+
+.hero.is-stale .td-circle {
+  border-color: var(--orange-border);
+  color: var(--orange);
+  background: var(--orange-soft);
+}
+
+.td-label {
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.td-link {
+  flex: 1;
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.td-line {
+  width: 100%;
+  height: 0;
+  border-top: 2px dashed var(--line-strong);
+  position: relative;
+}
+
+.hero.is-online .td-line {
+  border-top-color: var(--accent);
+}
+
+.hero.is-stale .td-line {
+  border-top-color: var(--orange);
+}
+
+.td-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted-2);
+  border: 2px solid var(--bg);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero.is-online .td-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.hero.is-stale .td-dot { background: var(--orange); }
+
+.hero-top-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--accent-deep);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.hero h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 2px 0 3px;
+  color: var(--text);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+#heroControllerIp {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  border: 1px solid var(--accent-border);
+  border-radius: 7px;
+  padding: 1px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- Section Titles & Grids ---------------- */
+.section {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--text);
+  margin: 18px 2px 10px;
+  letter-spacing: -0.01em;
+}
+
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 18px 2px 10px;
+  flex-wrap: nowrap;
+}
+
+.section-bar .section {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  min-width: 0;
+  box-shadow: var(--shadow-card);
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 13px 12px;
+}
+
+.kpi-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.kpi-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+}
+
+.kpi-icon svg { width: 15px; height: 15px; }
+.kpi-icon.teal { background: var(--accent-soft); color: var(--accent-deep); }
+.kpi-icon.sky { background: var(--sky-soft); color: var(--sky); }
+
+.kpi-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.metric {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 2px 0 1px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+#controllerName.metric { font-size: 16px; }
+
+.muted { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.small { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.kv { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.divider { height: 1px; background: var(--line); border: 0; margin: 14px 0; }
+
+.status {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--green);
+}
+
+.ctrl-idle { color: var(--muted); }
+.ctrl-online { color: var(--green); }
+
+/* ---------------- Reload Controls ---------------- */
+.reload-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.interval-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0 10px 0 8px;
+  height: 34px;
+  box-shadow: var(--shadow-sm);
+}
+
+.interval-wrap input {
+  width: 42px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  box-shadow: none;
+}
+
+.interval-wrap span {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.reload-button {
+  width: auto !important;
+  margin: 0 !important;
+  height: 34px;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--accent-border) !important;
+  color: var(--accent-deep) !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+
+.reload-button:active { opacity: 0.8; transform: scale(0.97); }
+
+/* ---------------- Home Mesh Nodes List ---------------- */
+.node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin-bottom: 9px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.node.is-controller {
+  border-color: var(--accent-border);
+}
+
+.node.clickable { cursor: pointer; }
+.node.clickable:active {
+  transform: scale(0.99);
+  border-color: var(--accent);
+}
+
+.node-icon-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+}
+
+.node-app-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  padding: 2px;
+}
+
+.node-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--panel);
+}
+
+.node-dot.dot-root { background: var(--accent); }
+.node-dot.dot-agent { background: var(--green); }
+
+.node-body { flex: 1; min-width: 0; }
+.node-title-row { display: flex; align-items: center; gap: 6px; }
+.node strong { font-size: 14px; font-weight: 750; color: var(--text); overflow-wrap: anywhere; }
+.node-sub { font-size: 11.5px; margin-top: 2px; }
+
+.node-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 650;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip-lan { background: var(--sky-soft); color: var(--sky); border: 1px solid var(--sky-border); }
+.chip-wifi { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+.chip-client { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--accent-border); }
+
+.node-detail-pill {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------------- Notices & Buttons ---------------- */
+.notice {
+  background: var(--panel2);
+  border: 1px solid var(--line-strong);
+  color: var(--text-2);
+  padding: 12px 13px;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.notice.is-stale {
+  background: var(--orange-soft);
+  border-color: var(--orange-border);
+  color: var(--orange);
+}
+
+.action {
+  width: 100%;
+  border: 0;
+  border-radius: 13px;
+  background: var(--accent-grad);
+  color: #ffffff;
+  padding: 13px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 10px;
+  box-shadow: var(--shadow-cta);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.action:active { transform: scale(0.985); opacity: 0.92; }
+
+.action.secondary {
+  background: var(--panel2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.action.danger {
+  background: var(--red-soft);
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  box-shadow: none;
+}
+
+.empty {
+  padding: 18px 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ---------------- Sync Summary Card ---------------- */
+.sync-card {
+  margin-top: 10px;
+  padding: 13px 14px;
+}
+
+.sync-time-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--panel2);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- Inputs & Selects ---------------- */
+input, select {
+  width: 100%;
+  background: var(--panel2);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--text);
+  padding: 11px 13px;
+  margin-top: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder { color: var(--muted-2); opacity: 1; }
+
+input:focus, select:focus {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+#searchClient {
+  margin-top: 0;
+  padding-left: 38px;
+  border-radius: 999px;
+  background-color: var(--panel2);
+  background-image: var(--search-svg);
+  background-repeat: no-repeat;
+  background-position: 13px center;
+  border-color: transparent;
+}
+
+#searchClient:focus {
+  background-color: var(--surface);
+  border-color: var(--accent);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.filter-picker-trigger {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  color: var(--text-2);
+  padding: 9px 10px 9px 12px;
+  margin-top: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-height: 38px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.filter-picker-trigger::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  background: var(--chevron-svg) center / contain no-repeat;
+}
+
+.filter-picker-trigger.is-filtered {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-deep);
+}
+
+.filter-picker-trigger:active { border-color: var(--accent); }
+
+/* ---------------- Clients Tree Cards ---------------- */
+.tree-ap {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  margin: 10px 0;
+  padding: 0 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.tree-ap-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tree-ap-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  padding: 3px;
+  flex: 0 0 38px;
+}
+
+.tree-ap-meta { flex: 1; min-width: 0; }
+.tree-ap-meta b { font-size: 14px; color: var(--text); }
+.tree-ap-sub { display: block; font-size: 11.5px; margin-top: 1px; font-variant-numeric: tabular-nums; }
+
+.count-pill {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 4px 9px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tree-children {
+  position: relative;
+  margin: 0 0 8px 18px;
+  padding-left: 16px;
+}
+
+.tree-children:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 24px;
+  border-left: 1.5px dashed var(--line-strong);
+}
+
+.tree-client {
+  position: relative;
+  padding: 12px 0 12px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tree-client:before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 24px;
+  width: 14px;
+  border-top: 1.5px dashed var(--line-strong);
+}
+
+.tree-client:not(:last-child):after {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 24px;
+  bottom: -24px;
+  border-left: 1.5px dashed var(--line-strong);
+}
+
+.tree-client:last-child { border-bottom: 0; }
+
+.client-head b {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 0;
+}
+
+.client-meta-line { margin-top: 2px; font-variant-numeric: tabular-nums; }
+.client-mac-line { margin-top: 3px; font-size: 11px; }
+
+.signal-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  background: var(--panel2);
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+.signal-pill.good, .good { color: var(--green); }
+.signal-pill.good { background: var(--green-soft); border: 1px solid var(--green-border); }
+.signal-pill.fair, .fair { color: var(--orange); }
+.signal-pill.fair { background: var(--orange-soft); border: 1px solid var(--orange-border); }
+.signal-pill.weak, .weak { color: var(--red); }
+.signal-pill.weak { background: var(--red-soft); border: 1px solid var(--red-border); }
+
+.speed-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.speed-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--panel2);
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.speed-chip.down { color: var(--accent-deep); background: var(--accent-soft); }
+.speed-chip.up { color: var(--sky); background: var(--sky-soft); }
+
+/* ---------------- All Access Points Table ---------------- */
+.all-ap-card { padding: 6px 14px; }
+
+.all-ap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 0.72fr);
+  gap: 6px 8px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.all-ap-row > span { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+.all-ap-row:last-child { border-bottom: 0; }
+
+.all-ap-head {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 10px 0 8px;
+}
+
+.ap-name-cell { display: block; color: var(--text); font-size: 12.5px; }
+.ap-ip-cell { display: block; font-size: 11px; font-variant-numeric: tabular-nums; }
+.ap-rssi-cell { font-weight: 700; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.all-ap-sub {
+  grid-column: 1 / -1;
+  color: var(--muted-2);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  margin-top: -2px;
+}
+
+.mini-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2.5px 7px;
+  border-radius: 999px;
+  line-height: 1.25;
+}
+
+.mini-root { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid var(--accent-border); }
+.mini-agent { background: var(--panel2); color: var(--text-2); border: 1px solid var(--line-strong); }
+.mini-lan { background: var(--sky-soft); color: var(--sky); border: 1px solid var(--sky-border); }
+.mini-wifi { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+
+@media (max-width: 380px) {
+  .all-ap-row { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(0, 0.65fr); gap: 5px; font-size: 11px; }
+  .mini-pill { font-size: 9.5px; padding: 2px 5.5px; }
+}
+
+/* ---------------- Mesh Topology Map (Tether Deco style) ---------------- */
+.mesh-tree {
+  width: 100%;
+  min-width: 0;
+  padding: 20px 10px 18px;
+  overflow: hidden;
+  border-radius: 22px;
+  background-color: var(--map-bg);
+  background-image: radial-gradient(var(--map-dot) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.mesh-level {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--mesh-cols, 1), minmax(0, 1fr));
+  justify-items: stretch;
+  align-items: start;
+  column-gap: 8px;
+  row-gap: 14px;
+  margin: 0;
+  padding-top: 32px;
+  width: 100%;
+  min-width: 0;
+}
+
+.mesh-level.root { display: block; padding-top: 0; }
+.mesh-level:not(.root) { grid-template-columns: repeat(min(3, var(--mesh-cols, 1)), minmax(0, 1fr)); }
+
+.mesh-branch { position: relative; z-index: 1; min-width: 0; width: 100%; max-width: 100%; padding: 0; }
+.mesh-level.root > .mesh-branch { width: 100%; margin: 0 auto; }
+.mesh-level.root > .mesh-branch > .mesh-node { width: min(100%, 260px); margin: 0 auto; }
+
+.mesh-children { margin: 0; padding-top: 32px; min-width: 0; }
+.mesh-children > .mesh-branch { padding-top: 0; }
+
+.mesh-connectors {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mesh-connectors .mesh-connector-base {
+  fill: none;
+  stroke: var(--connector);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.mesh-flow-arrow {
+  fill: var(--connector-arrow-fill);
+  stroke: var(--connector-arrow-stroke);
+  stroke-width: 1.1px;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.mesh-node {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 144px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 13px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 3px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.mesh-node.is-root-node {
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(0, 176, 185, 0.14);
+}
+
+.mesh-node:active {
+  transform: scale(0.98);
+  border-color: var(--accent);
+}
+
+.mesh-node-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 5px;
+  margin-bottom: 3px;
+  flex: 0 0 auto;
+}
+
+.mesh-node-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+.mesh-node-meta {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.mesh-node-tags {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  max-width: 100%;
+}
+
+.mesh-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--panel2);
+  color: var(--text-2);
+  border: 1px solid var(--line-strong);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.mesh-tag.wired { color: var(--sky); border-color: var(--sky-border); background: var(--sky-soft); }
+.mesh-tag.wireless {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  color: var(--green);
+  border-color: var(--green-border);
+  background: var(--green-soft);
+}
+.mesh-tag.wireless strong { font-weight: 750; }
+.mesh-tag.signal { color: var(--orange); border-color: var(--orange-border); background: var(--orange-soft); }
+.mesh-tag.root-tag { color: var(--accent-deep); border-color: var(--accent-border); background: var(--accent-soft); }
+.mesh-tag.test { color: var(--purple); border-color: var(--purple-border); background: var(--purple-soft); }
+
+.mesh-count {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  border: 2px solid var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.mesh-orphan-note { font-size: 10px; color: var(--orange); margin-top: 5px; }
+
+.mesh-legend {
+  display: flex;
+  justify-content: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  margin: 18px auto 0;
+  padding: 9px 14px;
+  max-width: fit-content;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.mesh-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mesh-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.mesh-legend .eth { background: var(--sky); }
+.mesh-legend .wifi { background: var(--green); }
+.mesh-legend .count { background: var(--accent); }
+
+.mesh-tree.dense .mesh-node { min-height: 0; padding: 8px 4px; border-radius: 13px; gap: 2px; }
+.mesh-tree.dense .mesh-node-icon { width: 34px; height: 34px; margin: 0; padding: 3px; border-radius: 10px; }
+.mesh-tree.dense .mesh-node-title { font-size: 10px; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mesh-tree.dense .mesh-node-meta, .mesh-tree.dense .mesh-node-tags, .mesh-tree.dense .mesh-orphan-note { display: none; }
+.mesh-tree.dense .mesh-count { top: 3px; right: 3px; min-width: 19px; height: 19px; font-size: 9px; border-width: 1.5px; }
+.mesh-tree.icon-mode .mesh-node { min-height: 0; padding: 7px 3px 6px; gap: 2px; }
+.mesh-tree.icon-mode .mesh-node-icon { width: 28px; height: 28px; }
+.mesh-tree.icon-mode .mesh-node-title { font-size: 9px; }
+.mesh-tree.icon-mode .mesh-count { display: none; }
+.mesh-tree.icon-mode .mesh-children { padding-top: 22px; }
+.mesh-density-note {
+  margin: 0 0 12px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 10.5px;
+  text-align: center;
+}
+.mesh-children.mesh-count-3 > .mesh-branch .mesh-node { min-height: 136px; padding: 11px 5px 10px; }
+.mesh-children.mesh-count-3 > .mesh-branch .mesh-node-icon { width: 40px; height: 40px; border-radius: 11px; padding: 4px; }
+.mesh-children.mesh-count-3 > .mesh-branch .mesh-node-title { font-size: 11.5px; }
+.mesh-children.mesh-count-3 > .mesh-branch .mesh-node-meta, .mesh-children.mesh-count-3 > .mesh-branch .mesh-tag { font-size: 9px; }
+@media (max-width: 360px) {
+  .mesh-tree { padding-left: 6px; padding-right: 6px; }
+  .mesh-level { column-gap: 6px; }
+  .mesh-node { padding: 10px 4px; min-height: 134px; }
+  .mesh-node-icon { width: 42px; height: 42px; }
+  .mesh-node-title { font-size: 11.5px; }
+  .mesh-node-meta, .mesh-tag { font-size: 9px; }
+  .mesh-children.mesh-count-3 > .mesh-branch .mesh-node-icon { width: 34px; height: 34px; }
+}
+
+/* ---------------- Local Network Segmented Subtabs & Accordions ---------------- */
+.localnet-subtabs {
+  display: flex;
+  gap: 3px;
+  margin: 12px 0 14px;
+  padding: 4px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.localnet-subtab {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 6px;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 12.5px;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.localnet-subtab.active {
+  background: var(--surface);
+  color: var(--accent-deep);
+  font-weight: 750;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.localnet-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+.localnet-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.localnet-item {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.localnet-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+
+.localnet-title { font-weight: 750; font-size: 13.5px; color: var(--text); }
+.localnet-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.55; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.localnet-pill {
+  font-size: 10px;
+  font-weight: 750;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+  white-space: nowrap;
+}
+
+.localnet-pill.off {
+  background: var(--orange-soft);
+  color: var(--orange);
+  border-color: var(--orange-border);
+}
+
+.localnet-actions { display: flex; gap: 8px; align-items: center; }
+.localnet-actions .action { margin: 0; width: auto; height: 34px; padding: 0 12px; font-size: 12px; border-radius: 999px; }
+.localnet-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  margin-left: auto;
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.localnet-card details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 750;
+  font-size: 14px;
+  color: var(--text);
+  min-height: 30px;
+}
+
+.localnet-card details > summary::-webkit-details-marker { display: none; }
+.localnet-card details > summary::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-left: auto;
+  background: var(--chevron-svg) center / contain no-repeat;
+  transform: rotate(-90deg);
+  transition: transform 0.16s ease;
+}
+
+.localnet-card details[open] > summary::after { transform: rotate(0deg); }
+.localnet-card details .localnet-section-body {
+  padding-top: 10px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+#dnsSubtab[hidden] { display: none !important; }
+
+/* ---------------- Tools — Tether Grouped Settings ---------------- */
+.settings-group {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 12px;
+}
+
+.settings-group-pad { padding: 14px; }
+
+.settings-group-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 16px 4px 7px;
+}
+
+.settings-group-title:first-of-type { margin-top: 4px; }
+
+.setting-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+.setting-row:last-child { border-bottom: 0; }
+.setting-row:active { background: var(--panel2); }
+
+.setting-row.is-primary { color: var(--accent-deep); font-weight: 700; }
+.setting-row.is-danger { color: var(--red); }
+
+.row-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+}
+.row-ico svg { width: 18px; height: 18px; }
+.row-ico.teal { background: var(--accent-soft); color: var(--accent-deep); }
+.row-ico.sky { background: var(--sky-soft); color: var(--sky); }
+.row-ico.green { background: var(--green-soft); color: var(--green); }
+.row-ico.amber { background: var(--orange-soft); color: var(--orange); }
+.row-ico.rose { background: var(--red-soft); color: var(--red); }
+.row-ico.slate { background: var(--panel2); color: var(--text-2); }
+
+.row-label { flex: 1; min-width: 0; }
+.row-label small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 450; margin-top: 2px; line-height: 1.4; }
+.row-chevron { color: var(--muted-2); font-size: 20px; line-height: 1; flex: 0 0 auto; font-weight: 400; }
+
+.settings-footnote {
+  padding: 10px 14px 12px;
+  margin: 0;
+  background: var(--panel2);
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.language-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 4px;
+  margin-top: 10px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.language-picker button {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 4px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 650;
+  background: transparent;
+  color: var(--muted);
+  transition: all 0.15s ease;
+}
+
+.language-picker button.selected {
+  background: var(--surface);
+  color: var(--accent-deep);
+  font-weight: 750;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+}
+
+.theme-picker-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--panel2);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  color: var(--text);
+  padding: 11px 13px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.theme-picker-trigger:active { border-color: var(--accent); }
+
+.support-card {
+  border-color: var(--accent-border);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 140%);
+}
+
+#routerInfoContent .row:last-child { border-bottom: 0 !important; }
+.email-copy-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.email-pill { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.copy-email-btn {
+  width: auto !important;
+  min-width: 104px;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  border-radius: 999px !important;
+  white-space: nowrap;
+}
+
+/* ---------------- Bottom Navigation Bar (Tether style) ---------------- */
+.tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.04);
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  padding: 7px 6px calc(8px + env(safe-area-inset-bottom));
+}
+
+.tab {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: center;
+  background: none;
+  border: 0;
+  padding: 2px 2px 0;
+  transition: color 0.15s ease;
+}
+
+.tab-icon {
+  width: 44px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.tab-icon svg { width: 20px; height: 20px; }
+
+.tab span[data-tab] {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1.15;
+}
+
+.tab.active {
+  color: var(--accent-deep);
+  font-weight: 750;
+}
+
+.tab.active .tab-icon {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.tab:active .tab-icon { transform: scale(0.92); }
+
+/* ---------------- Bottom Sheet Modals ---------------- */
+.modalback, #filterPickerModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 40;
+  display: none;
+  align-items: flex-end;
+  padding: 0;
+}
+
+.modalback { z-index: 30; }
+.modalback.show, #filterPickerModal.show { display: flex; }
+
+.modal, .filter-picker-sheet {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  max-height: 84vh;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  padding: 10px 16px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-float);
+  animation: sheetUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  margin: 0 auto 12px;
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(28px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modalhead, .filter-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filter-picker-head { font-weight: 750; font-size: 16px; }
+
+.closebtn {
+  border: 0;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  background: var(--panel2);
+  color: var(--text-2);
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.infogrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.infocell {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 11px;
+  min-width: 0;
+}
+
+.infocell small { display: block; color: var(--muted); font-size: 10.5px; font-weight: 600; }
+.infocell b { display: block; margin-top: 3px; font-size: 13px; color: var(--text); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.modal-client-count { margin-bottom: 6px; font-weight: 600; }
+.clientrow { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.clientrow:last-child { border-bottom: 0; }
+
+.filter-picker-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 13px 14px;
+  margin: 6px 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.filter-picker-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.filter-picker-option .check { color: var(--accent-deep); font-weight: 800; }
+
+/* ---------------- Initial Setup Gate ---------------- */
+.language-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.language-gate.show { display: flex; }
+
+.language-panel {
+  width: 100%;
+  max-width: 440px;
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 22px 18px 20px;
+  box-shadow: var(--shadow-float);
+}
+
+.language-panel h2 { font-size: 21px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+.language-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.setup-router-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+
+.setup-choice {
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 12px 9px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: left;
+  font-weight: 700;
+  font-size: 13px;
+  min-height: 76px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.language-options .setup-choice { text-align: center; min-height: 64px; }
+.setup-choice.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.setup-choice small { display: block; color: var(--muted); font-weight: 450; font-size: 11px; margin-top: 5px; line-height: 1.4; }
+
+.setup-continue {
+  width: 100%;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--accent-grad);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 750;
+  box-shadow: var(--shadow-cta);
+}
+
+/* ---------------- Donate Overlay ---------------- */
+.donate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--bg);
+  display: none;
+  overflow-y: auto;
+  padding: 0 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+.donate-overlay.show { display: block; }
+
+.donate-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.donate-back {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 21px;
+  display: grid;
+  place-items: center;
+}
+
+.donate-hero { text-align: center; padding: 22px 8px 16px; }
+.donate-heart {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--red-soft);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  margin: 0 auto 10px;
+  border: 1px solid var(--red-border);
+}
+.donate-hero h2 { font-size: 22px; font-weight: 800; margin: 4px 0 6px; letter-spacing: -0.02em; }
+.donate-hero p { color: var(--muted); font-size: 13px; line-height: 1.55; margin: 0; }
+
+.donate-benefits {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 15px;
+  margin: 10px 0 14px;
+  box-shadow: var(--shadow-card);
+}
+.donate-benefits h3 { font-size: 15px; margin: 0 0 10px; }
+.donate-benefit { display: flex; gap: 10px; align-items: flex-start; margin: 9px 0; color: var(--text-2); font-size: 13px; line-height: 1.5; }
+.donate-check { color: var(--accent-deep); font-weight: 800; }
+.donate-note { text-align: center; color: var(--muted); font-size: 12px; line-height: 1.5; margin: 14px 4px 18px; }
+
+.donate-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.donate-method {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 10px;
+  text-align: center;
+  cursor: pointer;
+  min-width: 0;
+  box-shadow: var(--shadow-sm);
+}
+.donate-method:active { border-color: var(--accent); background: var(--accent-soft); }
+.donate-method-icon { font-size: 26px; margin-bottom: 6px; }
+.donate-method b { display: block; font-size: 15px; color: var(--text); }
+.donate-method small { display: block; color: var(--muted); margin-top: 3px; font-size: 11px; }
+
+.donate-detail {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+.donate-detail.active { display: block; }
+.donate-qr { display: block; width: min(100%, 250px); aspect-ratio: 1; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px; margin: 8px auto 12px; }
+.donate-info { display: grid; grid-template-columns: 1fr; gap: 7px; text-align: left; margin-top: 12px; }
+.donate-info-row { background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; font-size: 13px; overflow-wrap: anywhere; }
+.donate-info-row span { display: block; color: var(--muted); font-size: 10.5px; margin-bottom: 2px; }
+.donate-copy {
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  border-radius: 12px;
+  padding: 11px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page.active, .modal, .filter-picker-sheet, .pill.status-online::before, .hero.is-online .td-dot { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-brand-wrap">
+    <div class="brand-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+        <circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="brand-meta">
+      <div class="brand">
+        <span>ZTE Mesh Manager</span>
+        <span class="app-version" id="appVersion">v0.8.8</span>
+      </div>
+      <div class="sub" id="routerIdentity">HV3601P v9.3 · Controller mode</div>
+    </div>
+  </div>
+  <span class="pill status-empty" id="liveBadge">CHƯA CÓ DỮ LIỆU</span>
+</header>
+
+<main class="wrap">
+  <!-- ================= HOME / DASHBOARD ================= -->
+  <section id="home" class="page active">
+    <div class="hero is-empty" id="heroCard">
+      <div class="tether-diagram" aria-hidden="true">
+        <div class="td-node">
+          <div class="td-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.6 9h16.8M3.6 15h16.8"/>
+              <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+          </div>
+          <span class="td-label" data-no-translate>Internet</span>
+        </div>
+        <div class="td-link">
+          <div class="td-line"><span class="td-dot"></span></div>
+        </div>
+        <div class="td-node">
+          <div class="td-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="13" width="18" height="7" rx="2.5"/>
+              <path d="M7 16.5h.01M11 16.5h.01"/>
+              <path d="M8 13V8M16 13V8"/>
+              <path d="M6 6.2a8.5 8.5 0 0 1 12 0"/>
+            </svg>
+          </div>
+          <span class="td-label" data-no-translate>Mesh</span>
+        </div>
+      </div>
+      <div class="hero-top-copy">
+        <div class="eyebrow">MẠNG GIA ĐÌNH</div>
+        <h2>Xin chào 👋</h2>
+        <p>Quản lý hệ thống Mesh ZTE tại địa chỉ Controller <b id="heroControllerIp">Chưa đọc được từ Router</b>.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card kpi-card">
+        <div class="kpi-head">
+          <div class="kpi-icon teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="14" width="18" height="6" rx="2"/>
+              <path d="M7 17h.01M11 17h.01"/>
+              <path d="M12 14V9"/>
+              <path d="M8.5 6.8a5 5 0 0 1 7 0"/>
+            </svg>
+          </div>
+          <div class="kpi-label">Controller · từ Topology</div>
+        </div>
+        <div class="metric" id="controllerName">Chưa đọc được</div>
+        <div class="status ctrl-idle" id="controllerState">● Chưa đồng bộ</div>
+        <div class="muted" id="controllerIp">IP —</div>
+      </div>
+
+      <div class="card kpi-card">
+        <div class="kpi-head">
+          <div class="kpi-icon sky" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="2.5"/>
+              <circle cx="5.5" cy="18" r="2.5"/>
+              <circle cx="18.5" cy="18" r="2.5"/>
+              <path d="M10.8 7.2 6.7 15.8M13.2 7.2l4.1 8.6M8 18h8"/>
+            </svg>
+          </div>
+          <div class="kpi-label">Dữ liệu Mesh · từ Topology</div>
+        </div>
+        <div class="metric" id="apCount">— Access Point</div>
+        <div class="muted" id="clientCountHome">Chưa có dữ liệu Router</div>
+        <div class="muted" id="agentCountHome">— Agent</div>
+      </div>
+    </div>
+
+    <div class="section-bar">
+      <div class="section">Thiết bị mạng · đọc trực tiếp từ ALL APs</div>
+      <div class="reload-controls">
+        <label class="interval-wrap">
+          <input id="refreshIntervalInput" type="number" inputmode="numeric" min="10" max="3600" step="1" value="240" aria-label="Chu kỳ tự động đồng bộ tính bằng giây" onchange="saveRefreshInterval(this.value)">
+          <span>giây</span>
+        </label>
+        <button class="action secondary reload-button" onclick="reloadOverview()">↻ Tải lại</button>
+      </div>
+    </div>
+
+    <div id="homeNodes">
+      <div class="card empty">Đăng nhập Router và mở Topology để bắt đầu đồng bộ.</div>
+    </div>
+
+    <div class="notice" id="liveNotice">Chưa có dữ liệu Topology. Các thông tin bên dưới chỉ xuất hiện sau khi Router phản hồi; ứng dụng không dùng số liệu từ ảnh chụp.</div>
+    <button class="action" id="homeLoginButton" onclick="openAdmin()">Kết nối / đăng nhập Router ↗</button>
+
+    <div class="card sync-card">
+      <div class="row">
+        <b>Trạng thái đồng bộ</b>
+        <span class="sync-time-pill" id="snapshotTime">Chưa có dữ liệu</span>
+      </div>
+      <div id="snapshotSummary" class="small" style="margin-top:8px">Chưa nhận được dữ liệu từ Router.</div>
+    </div>
+  </section>
+
+  <!-- ================= MESH / TOPOLOGY ================= -->
+  <section id="mesh" class="page">
+    <div class="section" style="margin-top:4px">Mesh · Access Points từ Router</div>
+    <div id="meshList"><div class="card empty">Chưa có dữ liệu AP.</div></div>
+  </section>
+
+  <!-- ================= CLIENTS ================= -->
+  <section id="clients" class="page">
+    <div class="section" style="margin-top:4px">Clients · thiết bị đang kết nối</div>
+    <div class="card">
+      <input id="searchClient" placeholder="Tìm tên, IP hoặc MAC…" oninput="renderClients()">
+      <div class="filter-grid">
+        <select id="bandFilter" onchange="renderClients()">
+          <option value="all">Tất cả băng tần</option>
+          <option value="2.4GHz">2.4GHz</option>
+          <option value="5GHz">5GHz</option>
+        </select>
+        <select id="upFilter" onchange="renderClients()">
+          <option value="all">Tất cả điểm truy cập</option>
+          <option value="controller">Controller</option>
+          <option value="agent">Agent</option>
+        </select>
+        <select id="connectionFilter" onchange="renderClients()">
+          <option value="all">Mọi kết nối</option>
+          <option value="wifi">Wi-Fi</option>
+          <option value="lan">LAN</option>
+        </select>
+        <select id="rssiFilter" onchange="renderClients()">
+          <option value="all">Mọi chất lượng RSSI</option>
+          <option value="good">Tốt (≥ -55 dBm)</option>
+          <option value="fair">Trung bình (-67 đến -56 dBm)</option>
+          <option value="weak">Yếu (&lt; -67 dBm)</option>
+          <option value="unknown">Chưa có RSSI</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">Clients theo từng điểm truy cập</div>
+    <div id="clientList"><div class="card empty">Chưa có dữ liệu Client.</div></div>
+
+    <div class="section">All Access Points</div>
+    <div class="card all-ap-card" id="allApList">
+      <div class="empty">Chưa có dữ liệu AP.</div>
+    </div>
+  </section>
+
+  <!-- ================= LOCAL NETWORK ================= -->
+  <section id="localnet" class="page">
+    <div class="row" style="margin:4px 2px 0">
+      <div>
+        <div class="section" style="margin:0">Local Network</div>
+        <div class="small" id="localNetworkUpdated">Dữ liệu đọc trực tiếp từ Router</div>
+      </div>
+      <div class="localnet-actions">
+        <button class="action secondary reload-button" onclick="loadLocalNetwork()">↻ Tải lại</button>
+      </div>
+    </div>
+    <div class="localnet-subtabs">
+      <button class="localnet-subtab active" data-localnet-page="status" onclick="showLocalNetworkSection('status')">Status</button>
+      <button class="localnet-subtab" data-localnet-page="wlan" onclick="showLocalNetworkSection('wlan')">WLAN</button>
+      <button class="localnet-subtab" data-localnet-page="lan" onclick="showLocalNetworkSection('lan')">LAN</button>
+      <button class="localnet-subtab" id="dnsSubtab" data-localnet-page="dns" onclick="showLocalNetworkSection('dns')" hidden>DNS</button>
+    </div>
+    <div id="localNetworkStatusPage">
+      <div id="localNetworkContent"><div class="card empty">Đăng nhập Router để đọc Local Network Status.</div></div>
+    </div>
+    <div id="localNetworkWlanPage" hidden>
+      <div class="card empty">WLAN configuration sẽ được nghiên cứu và tích hợp ở phiên bản sau.</div>
+    </div>
+    <div id="localNetworkLanPage" hidden>
+      <div id="lanManagementContent"><div class="card empty">Đăng nhập Router để đọc LAN.</div></div>
+    </div>
+    <div id="localNetworkDnsPage" hidden>
+      <div id="dnsConfigContent"><div class="card empty">Đăng nhập F6601P để đọc DNS Configuration.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS / SETTINGS ================= -->
+  <section id="tools" class="page">
+    <div class="settings-group-title">Kết nối Router</div>
+    <div class="settings-group">
+      <button type="button" class="setting-row is-primary" id="toolsLoginButton" onclick="openAdmin()">
+        <span class="row-ico teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        </span>
+        <span class="row-label">Đăng nhập / quản lý phiên</span>
+        <span class="row-chevron" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="setting-row" onclick="AndroidApp.selectRouterModel()">
+        <span class="row-ico sky" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="13" width="20" height="7" rx="2"/><path d="M6 16.5h.01M10 16.5h.01M7 13V9M17 13V9"/></svg>
+        </span>
+        <span class="row-label">Chọn loại Router</span>
+        <span class="row-chevron" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="setting-row" onclick="AndroidApp.refreshNow()">
+        <span class="row-ico teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </span>
+        <span class="row-label">Làm mới ngay</span>
+        <span class="row-chevron" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="setting-row" onclick="AndroidApp.rebootRouter()">
+        <span class="row-ico amber" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+        </span>
+        <span class="row-label">Khởi động lại Router</span>
+        <span class="row-chevron" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="setting-row is-danger" id="toolsLogoutButton" onclick="AndroidApp.logout()">
+        <span class="row-ico rose" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </span>
+        <span class="row-label">Đăng xuất Router</span>
+        <span class="row-chevron" aria-hidden="true">›</span>
+      </button>
+      <p class="settings-footnote" id="autoStatus">Tự động đồng bộ mỗi 240 giây khi ứng dụng ở foreground.</p>
+    </div>
+
+    <div class="settings-group">
+      <button type="button" id="routerInfoToggle" class="setting-row" aria-expanded="false" onclick="toggleRouterInfo()" style="border-bottom:0">
+        <span class="row-ico slate" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        </span>
+        <span class="row-label"><b>Router Information</b></span>
+        <span id="routerInfoChevron" aria-hidden="true" style="color:var(--muted);font-size:18px">▸</span>
+      </button>
+      <div id="routerInfoContent" class="small" style="padding:6px 14px 12px;border-top:1px solid var(--line)" hidden>Đăng nhập Router để đọc thông tin thiết bị và hệ thống.</div>
+    </div>
+
+    <div class="settings-group settings-group-pad">
+      <b>Ngôn ngữ / Language</b>
+      <div class="language-picker">
+        <button type="button" data-lang="vi" onclick="chooseLanguage('vi')">🇻🇳 VI</button>
+        <button type="button" data-lang="en" onclick="chooseLanguage('en')">🇬🇧 EN</button>
+        <button type="button" data-lang="zh-CN" onclick="chooseLanguage('zh-CN')">🇨🇳 中文</button>
+      </div>
+      <p class="small" style="margin:8px 0 0">Toàn bộ giao diện được dịch; thuật ngữ kỹ thuật giữ nguyên bằng tiếng Anh.</p>
+      <div class="divider"></div>
+      <b>Giao diện / Appearance</b>
+      <p class="small" style="margin:4px 0 0">Chọn giao diện sáng, tối hoặc đen AMOLED.</p>
+      <button type="button" id="themePickerButton" class="theme-picker-trigger" onclick="openThemePicker()">
+        <span id="themePickerValue">Sáng</span>
+        <span aria-hidden="true" style="color:var(--muted)">⌄</span>
+      </button>
+    </div>
+
+    <div class="card support-card" role="button" tabindex="0" onclick="openDonate()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDonate();}" style="margin-bottom:12px">
+      <div class="row" style="align-items:center;gap:12px">
+        <div class="row-ico rose" aria-hidden="true" style="width:42px;height:42px;border-radius:13px">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width:21px;height:21px"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <b>Support Development</b>
+          <div class="small">Help support the continued development and maintenance of ZTE Mesh Manager.</div>
+        </div>
+        <button type="button" aria-label="Open Support Development" onclick="event.stopPropagation();openDonate()" style="border:0;background:transparent;color:var(--accent-deep);font-size:24px;padding:6px;cursor:pointer">›</button>
+      </div>
+      <button class="action secondary" style="margin-top:11px;background:var(--surface)" onclick="event.stopPropagation();openDonate()">Support Development ↗</button>
+    </div>
+
+    <div class="settings-group settings-group-pad">
+      <div class="row" style="align-items:flex-start;gap:11px">
+        <span class="row-ico slate" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </span>
+        <div style="flex:1;min-width:0">
+          <b>Dự án trên GitHub</b>
+          <div class="small" style="margin-top:2px">Theo dõi mã nguồn, cập nhật và các phiên bản mới của ZTE Mesh Manager.</div>
+        </div>
+      </div>
+      <button class="action secondary" style="margin-top:10px" onclick="AndroidApp.openProjectGithub()">Mở GitHub ↗</button>
+      <div class="divider"></div>
+      <div class="row" style="align-items:flex-start;gap:11px">
+        <span class="row-ico teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </span>
+        <div style="flex:1;min-width:0">
+          <b>Góp ý ứng dụng</b>
+          <div class="small" style="margin-top:2px">Gửi góp ý, báo lỗi hoặc đề xuất tính năng để cải thiện ZTE Mesh Manager.</div>
+        </div>
+      </div>
+      <div class="email-copy-row">
+        <div class="email-pill">baolichhoang92@gmail.com</div>
+        <button type="button" class="action secondary copy-email-btn" onclick="AndroidApp.copyToClipboard('baolichhoang92@gmail.com')">Sao chép email</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= DONATE OVERLAY ================= -->
+<div class="donate-overlay" id="donateOverlay" role="dialog" aria-modal="true">
+  <div class="donate-header">
+    <button class="donate-back" onclick="closeDonate()" aria-label="Back">‹</button>
+    <b>Support Development</b>
+  </div>
+  <div class="donate-hero">
+    <div class="donate-heart">♡</div>
+    <h2>Support ZTE Mesh Manager</h2>
+    <p>Help us improve compatibility and reliability across more ZTE Mesh devices.</p>
+  </div>
+  <div class="donate-benefits">
+    <h3>How your support helps</h3>
+    <div class="donate-benefit"><span class="donate-check">✓</span><span>Purchase additional ZTE Mesh routers for real-world testing</span></div>
+    <div class="donate-benefit"><span class="donate-check">✓</span><span>Test features and identify bugs on physical devices</span></div>
+    <div class="donate-benefit"><span class="donate-check">✓</span><span>Improve compatibility across models and firmware versions</span></div>
+    <div class="donate-benefit"><span class="donate-check">✓</span><span>Maintain and improve the application</span></div>
+  </div>
+  <p class="donate-note">Donations are voluntary. The app remains free and all features are available without donating.</p>
+  <div class="divider"></div>
+  <h3 style="font-size:16px;margin:0 0 10px">Choose a donation method</h3>
+  <div class="donate-methods">
+    <button class="donate-method" onclick="showDonateMethod('vcb')">
+      <div class="donate-method-icon" style="color:var(--green)">▤</div>
+      <b>Vietcombank</b>
+      <small>Bank transfer</small>
+    </button>
+    <button class="donate-method" onclick="showDonateMethod('momo')">
+      <div class="donate-method-icon" style="color:var(--red)">▣</div>
+      <b>MoMo</b>
+      <small>E-wallet</small>
+    </button>
+  </div>
+  <div class="donate-detail" id="donateVcb">
+    <h3>Vietcombank</h3>
+    <img class="donate-qr" src="donate-vietcombank-qr.png" alt="Vietcombank VietQR">
+    <div class="donate-info">
+      <div class="donate-info-row"><span>Account holder</span><b>NGUYEN TRUNG THANH</b></div>
+      <div class="donate-info-row"><span>Account number</span><b>9967880456</b></div>
+      <div class="donate-info-row"><span>Bank</span><b>Vietcombank · VietQR / NAPAS 247</b></div>
+    </div>
+    <button class="donate-copy" onclick="copyDonate('9967880456')">Copy account number</button>
+    <button class="donate-copy" onclick="saveDonateQr('vcb')">Save Vietcombank QR image</button>
+  </div>
+  <div class="donate-detail" id="donateMomo">
+    <h3>MoMo</h3>
+    <img class="donate-qr" src="donate-momo-qr.png" alt="MoMo VietQR">
+    <div class="donate-info">
+      <div class="donate-info-row"><span>Account holder</span><b>NGUYEN TRUNG THANH</b></div>
+      <div class="donate-info-row"><span>Account</span><b>0967880456</b></div>
+      <div class="donate-info-row"><span>Payment network</span><b>VietQR · NAPAS 247</b></div>
+    </div>
+    <button class="donate-copy" onclick="copyDonate('0967880456')">Copy phone number</button>
+    <button class="donate-copy" onclick="saveDonateQr('momo')">Save MoMo QR image</button>
+  </div>
+</div>
+
+<!-- ================= NODE DETAIL SHEET ================= -->
+<div class="modalback" id="nodeModal" onclick="if(event.target===this)closeNodeModal()">
+  <div class="modal">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modalhead">
+      <div>
+        <div class="eyebrow">NODE INFORMATION</div>
+        <h2 id="modalNodeName" style="margin:3px 0 0;font-size:19px">Access Point</h2>
+      </div>
+      <button class="closebtn" onclick="closeNodeModal()">×</button>
+    </div>
+    <div id="modalNodeInfo"></div>
+    <div class="section" style="margin-top:16px">Thiết bị đang kết nối</div>
+    <div id="modalNodeClients" class="empty">Chưa có dữ liệu chi tiết của Node.</div>
+    <div class="small" id="modalNodeNote" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- ================= FILTER PICKER SHEET ================= -->
+<div id="filterPickerModal" onclick="if(event.target===this)closeFilterPicker()">
+  <div class="filter-picker-sheet">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="filter-picker-head">
+      <span id="filterPickerTitle">Filter</span>
+      <button class="closebtn" onclick="closeFilterPicker()">×</button>
+    </div>
+    <div id="filterPickerOptions"></div>
+  </div>
+</div>
+
+<!-- ================= INITIAL SETUP GATE ================= -->
+<div class="language-gate" id="languageGate" role="dialog" aria-modal="true" aria-labelledby="languageTitle">
+  <div class="language-panel">
+    <div class="brand-logo" aria-hidden="true" style="margin-bottom:12px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+        <circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="eyebrow">ZTE MESH MANAGER · INITIAL SETUP</div>
+    <h2 id="languageTitle">Thiết lập ban đầu</h2>
+    <p class="muted" id="setupIntro" style="margin:0 0 14px">Chọn ngôn ngữ và loại Router một lần. Bạn có thể thay đổi lại trong Tools.</p>
+    <b id="setupLanguageLabel">1. Chọn ngôn ngữ / Language</b>
+    <div class="language-options">
+      <button class="setup-choice" id="setupLangVi" onclick="chooseInitialLanguage('vi')">🇻🇳<br>Tiếng Việt</button>
+      <button class="setup-choice" id="setupLangEn" onclick="chooseInitialLanguage('en')">🇬🇧<br>English</button>
+      <button class="setup-choice" id="setupLangZh" onclick="chooseInitialLanguage('zh-CN')">🇨🇳<br>简体中文</button>
+    </div>
+    <div style="height:16px"></div>
+    <b id="setupRouterLabel">2. Chọn loại Router</b>
+    <div class="setup-router-options">
+      <button class="setup-choice" id="setupRouterHv" onclick="chooseInitialRouter('HV3601P_V93_FPT')">HV3601P v9.3<small>ZTE HV3601P · Firmware FPT<br>IP mặc định: 192.168.1.11</small></button>
+      <button class="setup-choice" id="setupRouterF" onclick="chooseInitialRouter('F6601P_VT9310P2N7')">F6601P<small>ZTE F6601P · Firmware VT9.3.10P2N7<br>IP mặc định: 192.168.1.1</small></button>
+    </div>
+    <button class="setup-continue" id="setupContinue" onclick="completeInitialSetup()">Tiếp tục →</button>
+  </div>
+</div>
+
+<!-- ================= BOTTOM NAVIGATION BAR ================= -->
+<nav class="tabs">
+  <button class="tab active" data-page="home">
+    <span class="tab-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.8"/></svg>
+    </span>
+    <span data-tab="home">Tổng quan</span>
+  </button>
+  <button class="tab" data-page="mesh">
+    <span class="tab-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M12 7.5V12m0 0-6.5 4M12 12l6.5 4"/></svg>
+    </span>
+    <span data-tab="mesh">Sơ đồ kết nối</span>
+  </button>
+  <button class="tab" data-page="clients">
+    <span class="tab-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M5 18h8"/><rect x="15" y="10" width="7" height="11" rx="1.6"/><path d="M18.5 18h.01"/></svg>
+    </span>
+    <span data-tab="clients">Thiết bị</span>
+  </button>
+  <button class="tab" data-page="localnet">
+    <span class="tab-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+    </span>
+    <span data-tab="localnet">Local Network</span>
+  </button>
+  <button class="tab" data-page="tools">
+    <span class="tab-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </span>
+    <span data-tab="tools">Công cụ</span>
+  </button>
+</nav>
+<script>
+let liveAPs=[],liveClients=[],liveNodeData=[],lastData=null;
+const norm=s=>(s||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s+/g,' ').trim();
+function displayBand(value){const v=String(value??'').trim();return /^5g$/i.test(v)?'5GHz':v.replace(/\b5G\b/gi,'5GHz');}
+function displayLinkSpeed(value){const v=String(value??'').trim();return v&&Number(v)>0?v+' Mbps':(v||'—');}
+function displayBackhaul(value){return displayBand(value||'—');} function displayWifiBand(value){const band=displayBand(value||'—');return band==='—'?'—':'Wi-Fi '+band;}
+// AssocTime from the Node detail popup is an association duration in seconds.
+// Keep hours unbounded so connections longer than 24 hours remain readable.
+function formatAssocTime(raw){
+ const value=String(raw??'').trim();
+ if(!value)return '—';
+ if(!/^\d+(?:\.\d+)?$/.test(value))return value;
+ const total=Math.floor(Number(value));
+ if(!Number.isFinite(total)||total<0)return '—';
+ const hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
+ return `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+}
+function isControllerAp(a){return norm(a?.role)==='controller'||norm(a?.name).includes('controller');}
+function saveRefreshInterval(value){const n=Number.parseInt(value,10),input=document.getElementById('refreshIntervalInput');if(!Number.isInteger(n)||n<10||n>3600){if(input)input.value=window.AndroidApp?AndroidApp.getRefreshIntervalSeconds():240;if(window.AndroidApp)AndroidApp.showMessage('Chu kỳ hợp lệ từ 10 đến 3600 giây.');return;}if(window.AndroidApp){const ok=AndroidApp.setRefreshIntervalSeconds(n);if(ok){input.value=String(n);AndroidApp.showMessage('Đã lưu chu kỳ tự động: '+n+' giây.');}}}
+function loadRefreshInterval(){const input=document.getElementById('refreshIntervalInput');if(input&&window.AndroidApp)input.value=String(AndroidApp.getRefreshIntervalSeconds());}
+function headerIndex(headers,terms){return headers.findIndex(h=>terms.some(t=>norm(h).includes(norm(t))));}
+function parseTables(data){
+ if(Array.isArray(data.aps))return {aps:data.aps,clients:Array.isArray(data.clients)?data.clients:[]};
+ const aps=[],clients=[];for(const table of (data.tables||[])){const rows=table.rows||[];if(rows.length<2)continue;const headers=rows[0].map(x=>norm(x));
+ const apName=headerIndex(headers,['ap name','access point name']);const clientName=headerIndex(headers,['client name']);
+ if(apName>=0){for(const r of rows.slice(1)){if(!r[apName])continue;aps.push({name:r[apName],ip:r[headerIndex(headers,['ip'])]||'',mac:r[headerIndex(headers,['mac'])]||'',role:r[headerIndex(headers,['role'])]||'',backhaul:r[headerIndex(headers,['backhaul'])]||'',area:r[headerIndex(headers,['operate area'])]||'',linkSpeed:r[headerIndex(headers,['link speed'])]||''});}}
+ if(clientName>=0){for(const r of rows.slice(1)){if(!r[clientName])continue;clients.push({name:r[clientName],upstream:r[headerIndex(headers,['upstream device'])]||'',band:r[headerIndex(headers,['associated band'])]||'',connectionType:(r[headerIndex(headers,['associated band'])]||'')?'wifi':'unknown',rssi:r[headerIndex(headers,['rssi'])]||'',mac:r[headerIndex(headers,['mac'])]||'',ip:r[headerIndex(headers,['ip'])]||'',down:r[headerIndex(headers,['real-time dow'])]||'',up:r[headerIndex(headers,['real-time upst'])]||'',mode:r[headerIndex(headers,['wireless mode'])]||''});}}
+ }return {aps,clients};}
+function signalClass(v){const n=parseFloat((v||'').replace(/[^-0-9.]/g,''));return !Number.isFinite(n)?'':n>=-55?'good':n>=-67?'fair':'weak';}
+function apStableKey(ap){return norm(ap?.mac)||norm(ap?.ip)||norm(ap?.name);}
+const FILTER_PICKER_LABELS={bandFilter:'Band',upFilter:'AP',connectionFilter:'Connection',rssiFilter:'RSSI quality'};
+function initFilterPickers(){
+ ['bandFilter','upFilter','connectionFilter','rssiFilter'].forEach(id=>{
+  const select=document.getElementById(id);if(!select||select.dataset.pickerReady==='1')return;
+  select.dataset.pickerReady='1';select.style.display='none';
+  const button=document.createElement('button');button.type='button';button.className='filter-picker-trigger';button.id=id+'Trigger';
+  button.onclick=()=>openFilterPicker(id);select.insertAdjacentElement('afterend',button);updateFilterPickerTrigger(id);
+ });
+}
+const FILTER_OPTION_LABELS={
+ bandFilter:{all:['Tất cả băng tần','All bands','所有频段'],'2.4GHz':['2.4GHz','2.4GHz','2.4GHz'],'5GHz':['5GHz','5GHz','5GHz']},
+ upFilter:{all:['Tất cả điểm truy cập','All Access Points','所有接入点'],controller:['Controller','Controller','主控制器'],agent:['Agent','Agent','子节点']},
+ connectionFilter:{all:['Mọi kết nối','All connections','所有连接'],wifi:['Wi-Fi','Wi-Fi','无线网络'],lan:['LAN','LAN','有线网络']},
+ rssiFilter:{all:['Mọi chất lượng RSSI','All RSSI levels','所有 RSSI 信号等级'],good:['Tốt (≥ -55 dBm)','Good (≥ -55 dBm)','良好 (≥ -55 dBm)'],fair:['Trung bình (-67 đến -56 dBm)','Fair (-67 to -56 dBm)','一般 (-67 至 -56 dBm)'],weak:['Yếu (< -67 dBm)','Weak (< -67 dBm)','较弱 (< -67 dBm)'],unknown:['Chưa có RSSI','No RSSI','暂无 RSSI']}
+};
+function filterOptionLabel(id,opt,lang){const labels=FILTER_OPTION_LABELS[id]?.[opt.value];if(!labels)return translateTextValue(opt.textContent||'',lang);return labels[lang==='en'?1:lang==='zh-CN'?2:0];}
+function updateFilterPickerTrigger(id,langOverride){const select=document.getElementById(id),button=document.getElementById(id+'Trigger');if(!select||!button)return;const opt=select.options[select.selectedIndex];button.textContent=filterOptionLabel(id,opt,langOverride||currentLanguage());button.classList.toggle('is-filtered',select.value!=='all');}
+function openFilterPicker(id){const select=document.getElementById(id);if(!select)return;window.activeFilterPicker=id;const lang=currentLanguage();const title=FILTER_PICKER_LABELS[id]||'Filter';document.getElementById('filterPickerTitle').textContent=translateTextValue(title,lang);document.getElementById('filterPickerOptions').innerHTML=Array.from(select.options).map(o=>{const label=filterOptionLabel(id,o,lang);return `<button type="button" class="filter-picker-option ${o.value===select.value?'selected':''}" onclick="chooseFilterOption('${esc(id)}','${esc(o.value)}')"><span>${esc(label)}</span><span class="check">${o.value===select.value?'✓':''}</span></button>`;}).join('');document.getElementById('filterPickerModal').classList.add('show');}
+function chooseFilterOption(id,value){const select=document.getElementById(id);if(!select)return;select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));updateFilterPickerTrigger(id);closeFilterPicker();}
+function closeFilterPicker(){document.getElementById('filterPickerModal')?.classList.remove('show');window.activeFilterPicker='';}
+function renderClients(){
+ const q=norm(document.getElementById('searchClient')?.value||''),b=document.getElementById('bandFilter')?.value||'all',u=document.getElementById('upFilter')?.value||'all',connection=document.getElementById('connectionFilter')?.value||'all',quality=document.getElementById('rssiFilter')?.value||'all';
+ const host=document.getElementById('clientList');
+ const groups=liveAPs.map(ap=>{const detail=nodeDetailFor(ap);let rows=parseNodeClients(detail);if(!rows.length){rows=liveClients.filter(c=>norm(c.upstream)===norm(ap.name));}
+ rows=rows.filter(c=>{const searchable=norm([c.name,c.ip,c.mac,c.mode,c.upstream].join(' '));const rv=Number.parseFloat(String(c.rssi||'').replace(/[^-0-9.]/g,''));const hasRssi=Number.isFinite(rv);const signal= !hasRssi?'unknown':rv>=-55?'good':rv>=-67?'fair':'weak';return searchable.includes(q)&&(b==='all'||c.band===b)&&(u==='all'||(isControllerAp(ap)?u==='controller':u==='agent'))&&(connection==='all'||(c.connectionType||'unknown')===connection)&&(quality==='all'||signal===quality);});
+ return {ap,rows};}).filter(g=>g.rows.length||(!q&&b==='all'&&u==='all'&&connection==='all'&&quality==='all'));
+ if(host){host.innerHTML=groups.length?groups.map(g=>{return `<div class="tree-ap"><div class="tree-ap-head"><img class="tree-ap-icon" src="app-node-icon.png" alt=""><span class="tree-ap-meta"><b>${esc(g.ap.name||'Access Point')}</b><span class="small tree-ap-sub">${esc(isControllerAp(g.ap)?'Controller':'Agent')} · ${esc(g.ap.ip||'IP —')}</span></span><span class="count-pill">${g.rows.length} Client</span></div><div class="tree-children">${g.rows.length?g.rows.map(c=>`<div class="tree-client"><div class="row client-head"><b>${esc(c.name||'Thiết bị')}</b><span class="signal-pill ${signalClass(c.rssi)}">${esc(c.rssi||'—')}</span></div><div class="small client-meta-line">${esc(c.ip||'IP —')} · ${esc(displayWifiBand(c.band||'—'))}${c.mode?' · '+esc(c.mode):''}</div><div class="kv client-mac-line">MAC ${esc(c.mac||'—')} · ${esc(formatAssocTime(c.time))}</div><div class="speed-chips"><span class="speed-chip down">↓ ${esc(c.down||'—')}</span><span class="speed-chip up">↑ ${esc(c.up||'—')}</span></div></div>`).join(''):`<div class="empty">${isConfirmedEmptyNode(nodeDetailFor(g.ap))?'Không có Client đang kết nối.':'Chưa có Client đọc được cho AP này.'}</div>`}</div></div>`}).join(''):'<div class="empty card">Không có Client phù hợp bộ lọc.</div>'; }
+
+ const allAp=document.getElementById('allApList');if(allAp){allAp.innerHTML=liveAPs.length?`<div class="all-ap-row all-ap-head"><span>Tên điểm truy cập / IP</span><span>Vai trò</span><span>Backhaul</span><span>RSSI</span></div>`+liveAPs.map(a=>{const ctrl=isControllerAp(a),wired=norm(a.backhaul).includes('eth'),wireless=!ctrl&&!wired;const r=wireless&&/^-?\d+(?:\.\d+)?$/.test(String(a.rssi||''))&&Number(a.rssi)<0?a.rssi+' dBm':'—';const roleText=a.role||(ctrl?'Controller':'Agent');const bhText=ctrl?'—':(wired?'Cáp LAN':displayWifiBand(a.backhaul));return `<div class="all-ap-row"><span><b class="ap-name-cell">${esc(a.name||'Access Point')}</b><span class="small ap-ip-cell">${esc(a.ip||'IP —')}</span></span><span><span class="mini-pill ${ctrl?'mini-root':'mini-agent'}">${esc(roleText)}</span></span><span>${ctrl?'<span class="muted">—</span>':`<span class="mini-pill ${wired?'mini-lan':'mini-wifi'}">${esc(bhText)}</span>`}</span><span class="ap-rssi-cell ${r==='—'?'muted':signalClass(a.rssi)}">${esc(r)}</span><span class="all-ap-sub">MAC ${esc(a.mac||'—')}</span></div>`}).join(''):'<div class="empty">Chưa có dữ liệu AP.</div>'; }
+
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function parseNodeClients(node){
+ if(Array.isArray(node?.clients))return node.clients.map(c=>({...c,connectionType:c.connectionType||(c.band?'wifi':'unknown')}));
+ const out=[];
+ for(const t of (node?.tables||[])){
+  const rows=t.rows||[];if(rows.length<2)continue;
+  const h=rows[0].map(norm),ni=headerIndex(h,['device name','client name']);
+  if(ni<0)continue;
+  const ix={mac:headerIndex(h,['mac']),ip:headerIndex(h,['ip']),time:headerIndex(h,['associated time']),down:headerIndex(h,['real-time dow']),up:headerIndex(h,['real-time upst']),rssi:headerIndex(h,['rssi']),mode:headerIndex(h,['wireless mode'])};
+  const ctx=norm(t.context||node.popupText||'');const band=ctx.includes('5ghz')?'5GHz':ctx.includes('2.4ghz')?'2.4GHz':'';const connectionType=ctx.includes('lan')?'lan':(ctx.includes('wlan')||band?'wifi':'unknown');
+  for(const r of rows.slice(1))if(r[ni]&&!/there are no data/i.test(r[ni]))out.push({name:r[ni],mac:r[ix.mac]||'',ip:r[ix.ip]||'',time:r[ix.time]||'',down:r[ix.down]||'',up:r[ix.up]||'',rssi:r[ix.rssi]||'',mode:r[ix.mode]||'',band,connectionType});
+ }
+ return out;
+}
+function nodeDetailFor(ap){
+ return liveNodeData.find(n=>(ap.mac&&norm(n.mac)===norm(ap.mac))||(ap.ip&&norm(n.ip)===norm(ap.ip))||norm(n.name)===norm(ap.name));
+}
+function isConfirmedEmptyNode(detail){
+ if(!detail||String(detail.readError||'').trim())return false;
+ const reported=Number(detail.reportedClientCount??detail.clientCount??0);
+ return Number.isFinite(reported)&&reported===0&&parseNodeClients(detail).length===0;
+}
+function uniqueNodeClientCount(detail){
+ const rows=parseNodeClients(detail);
+ if(rows.length){
+  const seen=new Set();
+  rows.forEach(c=>{const key=norm(c.mac)||norm(c.ip)||norm(c.name);if(key)seen.add(key);});
+  return {count:seen.size,source:'popup'};
+ }
+ if(detail&&!detail.readError&&Number(detail.reportedClientCount??detail.clientCount??0)>0)
+  return {count:Number(detail.reportedClientCount??detail.clientCount),source:'topology'};
+ if(isConfirmedEmptyNode(detail))return {count:0,source:'confirmed-empty'};
+ return {count:null,source:'none'};
+}
+function nodeCountLabel(ap){
+ const detail=nodeDetailFor(ap),result=uniqueNodeClientCount(detail);
+ if(result.count===null)return 'Chưa đọc được số Client';
+ return result.count+' Client'+(result.source==='topology'?' · theo Topology':'');
+}
+function reloadOverview(){
+ const button=document.querySelector('#home button[onclick="reloadOverview()"]');
+ if(button){button.disabled=true;button.textContent='Đang tải…';}
+ if(window.AndroidApp&&AndroidApp.refreshNow)AndroidApp.refreshNow();
+ setTimeout(()=>{if(button){button.disabled=false;button.textContent='↻ Tải lại';}},1500);
+}
+function openNodeModal(index){
+ const a=liveAPs[index]; if(!a)return;
+ document.getElementById('modalNodeName').textContent=a.name||'Access Point';
+ const controllerNode=isControllerAp(a);const infoCells=[['IP',a.ip],['MAC',a.mac],['Role',a.role],...(controllerNode?[]:[['Backhaul',(String(a.backhaul||'').toLowerCase().includes('eth')?'Cáp LAN':'Wi-Fi '+displayBackhaul(a.backhaul))],['Link Speed',displayLinkSpeed(a.linkSpeed)]]),['Operate area',a.area]];document.getElementById('modalNodeInfo').innerHTML=`<div class="infogrid">${infoCells.map(([label,value])=>`<div class="infocell"><small>${esc(label)}</small><b>${esc(value||'—')}</b></div>`).join('')}</div>`;
+ const detail=nodeDetailFor(a);
+ const rows=parseNodeClients(detail);
+ const host=document.getElementById('modalNodeClients');
+ if(rows.length){
+  host.innerHTML=`<div class="small modal-client-count">${rows.length} thiết bị</div>`+rows.map(c=>`<div class="clientrow"><div class="row client-head"><b>${esc(c.name)}</b><span class="signal-pill ${signalClass(c.rssi)}">${esc(c.rssi||'—')}</span></div><div class="small client-meta-line">${esc(displayWifiBand(c.band||'—'))}${c.mode?' · '+esc(c.mode):''}</div><div class="kv">IP ${esc(c.ip||'—')} · MAC ${esc(c.mac||'—')}</div><div class="speed-chips"><span class="speed-chip down">↓ ${esc(c.down||'—')}</span><span class="speed-chip up">↑ ${esc(c.up||'—')}</span><span class="speed-chip time">${esc(formatAssocTime(c.time))}</span></div></div>`).join('');
+  document.getElementById('modalNodeNote').textContent='Dữ liệu được đọc riêng từ popup chi tiết của AP này.';
+ }else{
+  const confirmedEmpty=isConfirmedEmptyNode(detail);
+  const err=confirmedEmpty?'Không có thiết bị nào đang kết nối với Node này.':(detail?.readError||(!detail?'Chưa có dữ liệu chi tiết của Node.':'Router không trả về bảng Client có cấu trúc nhận diện được.'));
+  host.innerHTML=`<div class="empty">${esc(err)}</div>`;
+  document.getElementById('modalNodeNote').textContent=confirmedEmpty?'Router đã phản hồi thành công và xác nhận Node hiện không có Client.':'Ứng dụng không gán Client theo phỏng đoán. Kiểm tra trạng thái đồng bộ hoặc cấu trúc popup của firmware.';
+ }
+ document.getElementById('nodeModal').classList.add('show');
+}
+function closeNodeModal(){document.getElementById('nodeModal').classList.remove('show');}
+
+// Allow dismissing the Node sheet with an intentional downward swipe while
+// at its top edge. Normal scrolling inside the sheet remains unchanged.
+(function bindNodeModalSwipeDismiss(){
+ const modal=document.querySelector('#nodeModal .modal');
+ if(!modal || modal.dataset.swipeDismissBound==='1')return;
+ modal.dataset.swipeDismissBound='1';
+ let startY=0, startScrollTop=0, tracking=false;
+ modal.addEventListener('touchstart',e=>{
+   if(e.touches.length!==1){tracking=false;return;}
+   startY=e.touches[0].clientY;
+   startScrollTop=modal.scrollTop;
+   tracking=true;
+ },{passive:true});
+ modal.addEventListener('touchend',e=>{
+   if(!tracking || !e.changedTouches.length){tracking=false;return;}
+   const deltaY=e.changedTouches[0].clientY-startY;
+   if(startScrollTop<=2 && deltaY > 85) closeNodeModal();
+   tracking=false;
+ },{passive:true});
+ modal.addEventListener('touchcancel',()=>{tracking=false;},{passive:true});
+})();
+
+function meshNodeId(ap){return isControllerAp(ap)?'MESH.CONTROLLER':String(ap.role||'').trim();}
+function meshParentId(ap){return String(ap.parent||'').trim();}
+function meshLinkLabel(ap){
+ if(isControllerAp(ap))return '';
+ const wired=norm(ap.backhaul).includes('eth'),speed=String(ap.linkSpeed||'').trim();
+ const parts=[wired?'Cáp LAN':('Wi-Fi '+displayBackhaul(ap.backhaul))];
+ if(speed&&Number(speed)>0)parts.push(displayLinkSpeed(speed));
+ return parts.join(' · ');
+}
+function renderMeshNode(ap,index,children,path=new Set()){
+ const id=meshNodeId(ap);
+ if(path.has(id))return `<div class="mesh-branch"><div class="mesh-node"><div class="mesh-node-title">${esc(ap.name||'Node')}</div><div class="mesh-orphan-note">Phát hiện vòng lặp trong quan hệ node cha.</div></div></div>`;
+ const nextPath=new Set(path);nextPath.add(id);
+ const controller=isControllerAp(ap),link=meshLinkLabel(ap),signal=String(ap.rssi||'').trim();
+ const validRssi=!controller&&!norm(ap.backhaul).includes('eth')&&/^-?\d+(?:\.\d+)?$/.test(signal)&&Number(signal)<0;
+ const wired=norm(ap.backhaul).includes('eth');
+ const tags=controller?'<span class="mesh-tag root-tag">Controller gốc</span>':(wired
+  ?`<span class="mesh-tag wired">${esc(link||ap.backhaul||'Backhaul —')}</span>`
+  :`<span class="mesh-tag wireless"><span>Wi-Fi ${esc(displayBackhaul(ap.backhaul||'—'))}</span>${ap.linkSpeed&&Number(ap.linkSpeed)>0?`<strong>${esc(displayLinkSpeed(ap.linkSpeed))}</strong>`:''}</span>`);
+ const childNodes=children.get(meshNodeId(ap))||[];
+ const childHtml=childNodes.map(child=>renderMeshNode(child,liveAPs.indexOf(child),children,nextPath)).join('');
+ const childCount=childNodes.length;
+ // Geometry is populated after layout. Every child receives its own route and arrow,
+ // including children wrapped onto later rows.
+ const connectorSvg=childCount?'<svg class="mesh-connectors" aria-hidden="true"></svg>':'';
+ const orphan=ap._orphan?`<div class="mesh-orphan-note">Không tìm thấy node cha (${esc(meshParentId(ap)||'không có Parent ID')}); đặt ở cấp gốc.</div>`:'';
+ const count=String(nodeCountLabel(ap)).match(/^\d+/)?.[0]||'—';
+ const clickAttrs=`role="button" tabindex="0" aria-label="${esc(ap.name||'Access Point')} - xem chi tiết" onclick="openNodeModal(${index})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openNodeModal(${index})}"`;
+ return `<div class="mesh-branch"><div class="mesh-node${controller?' is-root-node':''}" ${clickAttrs}><img class="mesh-node-icon" src="app-node-icon.png" alt=""><span class="mesh-count">${esc(count)}</span><div class="mesh-node-title">${esc(ap.name||'Access Point')}</div><div class="mesh-node-meta">${esc((ap.ip||'IP —')+' · '+(controller?'Controller':ap.role||'Agent'))}</div><div class="mesh-node-tags">${tags}${validRssi?`<span class="mesh-tag signal">RSSI ${esc(signal)} dBm</span>`:''}</div>${orphan}</div>${childHtml?`<div class="mesh-level mesh-children mesh-count-${childCount}" style="--mesh-cols:${Math.min(Math.max(childCount,1),3)}">${connectorSvg}${childHtml}</div>`:''}</div>`;
+}
+function renderMeshTree(){
+ const controller=liveAPs.find(isControllerAp);
+ if(!controller)return '<div class="card empty">Chưa xác định được Controller trong Topology.</div>';
+ liveAPs.forEach(a=>{delete a._orphan;});
+ const byId=new Map(liveAPs.map(a=>[meshNodeId(a),a])),children=new Map(),roots=[];
+ liveAPs.forEach(ap=>{
+  if(isControllerAp(ap))return;
+  const parent=meshParentId(ap);
+  if(parent&&byId.has(parent)&&byId.get(parent)!==ap){if(!children.has(parent))children.set(parent,[]);children.get(parent).push(ap);}
+  else{ap._orphan=!!parent;roots.push(ap);}
+ });
+ const seen=new Set();
+ function visit(ap){const id=meshNodeId(ap);if(seen.has(id))return;seen.add(id);(children.get(id)||[]).forEach(visit);}
+ visit(controller);
+ liveAPs.filter(a=>!isControllerAp(a)&&!seen.has(meshNodeId(a))).forEach(a=>{a._orphan=true;if(!roots.includes(a))roots.push(a);});
+ const extras=roots.filter(a=>!(children.get(meshNodeId(controller))||[]).includes(a));
+ const extraHtml=extras.map(a=>renderMeshNode(a,liveAPs.indexOf(a),children)).join('');
+ const rootHtml=renderMeshNode(controller,liveAPs.indexOf(controller),children);
+ const widest=Math.max(0,...Array.from(children.values()).map(a=>a.length), (children.get(meshNodeId(controller))||[]).length);
+ const displayTotal=liveAPs.length;const dense=displayTotal>=7||widest>=4;const iconMode=displayTotal>=13||widest>=7;
+ const densityClass=iconMode?' icon-mode':(dense?' dense':'');
+ const note=dense?'<div class="mesh-density-note">Chế độ thu gọn · Nhấn vào node để xem chi tiết</div>':'';
+ return `<div class="card mesh-tree${densityClass}">${note}<div class="mesh-level root">${rootHtml}${extraHtml}</div><div class="mesh-legend"><span><i class="count"></i>Số Client</span><span><i class="eth"></i>Backhaul Cáp LAN</span><span><i class="wifi"></i>Backhaul Wi-Fi</span></div></div>`;
+}
+
+let meshArrowFrame=0;
+function stopMeshArrowAnimation(){
+ if(meshArrowFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(meshArrowFrame);
+ meshArrowFrame=0;
+}
+function buildMeshConnectorGeometry(){
+ const mesh=document.getElementById('meshList');
+ if(!mesh || !document.getElementById('mesh').classList.contains('active') || mesh.getClientRects().length===0 || mesh.clientWidth<2)return;
+ const NS='http://www.w3.org/2000/svg';
+ mesh.querySelectorAll('.mesh-children').forEach(group=>{
+  const svg=group.querySelector(':scope > .mesh-connectors');
+  const branches=Array.from(group.querySelectorAll(':scope > .mesh-branch'));
+  if(!svg||!branches.length)return;
+  const groupRect=group.getBoundingClientRect();
+  const width=Math.max(1,group.clientWidth),height=Math.max(1,group.scrollHeight);
+  svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+  svg.setAttribute('preserveAspectRatio','none');
+  svg.setAttribute('width',width);svg.setAttribute('height',height);svg.style.width=width+'px';svg.style.height=height+'px';
+  const cards=branches.map(branch=>{
+   const card=branch.querySelector(':scope > .mesh-node');
+   if(!card)return null;
+   const r=card.getBoundingClientRect();
+   return {x:r.left+r.width/2-groupRect.left,top:r.top-groupRect.top};
+  }).filter(Boolean);
+  if(!cards.length)return;
+  // Group cards by their actual CSS-grid row; this remains correct when rows wrap.
+  const rows=[];
+  cards.forEach(card=>{
+   let row=rows.find(r=>Math.abs(r.top-card.top)<8);
+   if(!row){row={top:card.top,cards:[]};rows.push(row);}
+   row.cards.push(card);
+  });
+  rows.sort((a,b)=>a.top-b.top);
+  const parentX=width/2;
+  const rowBus=rows.map(row=>({y:Math.max(8,row.top-9),cards:row.cards}));
+  let base='';
+  if(rowBus.length){
+   base+=`M ${parentX} 0 V ${rowBus[rowBus.length-1].y} `;
+   rowBus.forEach(row=>{
+    const xs=row.cards.map(c=>c.x).sort((a,b)=>a-b);
+    if(xs.length===1){base+=`M ${parentX} ${row.y} H ${xs[0]} `;}
+    else{base+=`M ${Math.min(parentX,xs[0])} ${row.y} H ${Math.max(parentX,xs[xs.length-1])} `;}
+    row.cards.forEach(card=>{base+=`M ${card.x} ${row.y} V ${Math.max(row.y+1,card.top)} `;});
+   });
+  }
+  svg.innerHTML='';
+  const basePath=document.createElementNS(NS,'path');
+  basePath.setAttribute('class','mesh-connector-base');basePath.setAttribute('d',base);svg.appendChild(basePath);
+  cards.forEach(card=>{
+   const row=rowBus.find(r=>r.cards.includes(card));if(!row)return;
+   const d=`M ${parentX} 0 V ${row.y} H ${card.x} V ${Math.max(row.y+1,card.top)}`;
+   const route=document.createElementNS(NS,'path');route.setAttribute('class','mesh-flow-route');route.setAttribute('d',d);route.setAttribute('fill','none');route.setAttribute('stroke','none');svg.appendChild(route);
+   const arrow=document.createElementNS(NS,'polygon');arrow.setAttribute('class','mesh-flow-arrow');arrow.setAttribute('data-flow-index','0');arrow.setAttribute('points','0,-2.6 6,0 0,2.6 1.4,0');arrow.style.opacity='0';arrow.setAttribute('visibility','hidden');svg.appendChild(arrow);
+  });
+ });
+}
+function startMeshArrowAnimationNow(){
+ stopMeshArrowAnimation();
+ const mesh=document.getElementById('meshList');
+ if(!mesh || !document.getElementById('mesh').classList.contains('active') || mesh.getClientRects().length===0 || mesh.clientWidth<2 || typeof requestAnimationFrame!=='function')return;
+ buildMeshConnectorGeometry();
+ const routes=[];
+ mesh.querySelectorAll('.mesh-flow-arrow').forEach(arrow=>{arrow.style.opacity='0';arrow.setAttribute('visibility','hidden');});
+ mesh.querySelectorAll('.mesh-connectors').forEach(svg=>{
+  const pathEls=Array.from(svg.querySelectorAll('.mesh-flow-route'));
+  const arrows=Array.from(svg.querySelectorAll('.mesh-flow-arrow'));
+  arrows.forEach((arrow,i)=>{
+   const path=pathEls[i];
+   if(!path||typeof path.getTotalLength!=='function')return;
+   let length=0;try{length=path.getTotalLength();}catch(_){return;}
+   if(!Number.isFinite(length)||length<=0)return;
+   routes.push({svg,path,arrow,length,delay:routes.length*180});
+  });
+ });
+ if(!routes.length)return;
+ const duration=1900,start=performance.now();
+ const tick=(now)=>{
+  routes.forEach(route=>{
+   const rawElapsed=now-start-route.delay;
+   if(rawElapsed<0){route.arrow.style.opacity='0';return;}
+   const elapsed=rawElapsed%duration;
+   const distance=(elapsed/duration)*route.length;
+   let p1,p2;try{
+    p1=route.path.getPointAtLength(Math.max(0,distance-0.35));
+    p2=route.path.getPointAtLength(Math.min(route.length,distance+0.35));
+   }catch(_){return;}
+   const matrix=route.svg.getScreenCTM();if(!matrix)return;
+   const a=route.svg.createSVGPoint(),b=route.svg.createSVGPoint();
+   a.x=p1.x;a.y=p1.y;b.x=p2.x;b.y=p2.y;
+   const sa=a.matrixTransform(matrix),sb=b.matrixTransform(matrix);
+   const angle=Math.atan2(sb.y-sa.y,sb.x-sa.x)*180/Math.PI;
+   const point=route.path.getPointAtLength(distance);
+   route.arrow.setAttribute('transform',`translate(${point.x} ${point.y}) rotate(${angle})`);
+   route.arrow.setAttribute('visibility','visible');
+   route.arrow.style.opacity='.98';
+  });
+  meshArrowFrame=requestAnimationFrame(tick);
+ };
+ meshArrowFrame=requestAnimationFrame(tick);
+}
+
+let meshLayoutFrame1=0,meshLayoutFrame2=0,meshLayoutObserver=null,meshResizeTimer=0;
+function scheduleMeshArrowLayout(){
+ if(typeof requestAnimationFrame!=='function')return;
+ if(meshLayoutFrame1)cancelAnimationFrame(meshLayoutFrame1);
+ if(meshLayoutFrame2)cancelAnimationFrame(meshLayoutFrame2);
+ meshLayoutFrame1=requestAnimationFrame(()=>{
+  meshLayoutFrame1=0;
+  meshLayoutFrame2=requestAnimationFrame(()=>{
+   meshLayoutFrame2=0;
+   const mesh=document.getElementById('meshList');
+   const page=document.getElementById('mesh');
+   if(!mesh||!page||!page.classList.contains('active')||mesh.getClientRects().length===0||mesh.clientWidth<2)return;
+   startMeshArrowAnimationNow();
+  });
+ });
+}
+function observeMeshLayout(){
+ const mesh=document.getElementById('meshList');
+ if(!mesh||typeof ResizeObserver==='undefined')return;
+ if(meshLayoutObserver)meshLayoutObserver.disconnect();
+ meshLayoutObserver=new ResizeObserver(()=>scheduleMeshArrowLayout());
+ const tree=mesh.querySelector('.mesh-tree');
+ if(tree)meshLayoutObserver.observe(tree);
+ mesh.querySelectorAll('.mesh-node').forEach(node=>meshLayoutObserver.observe(node));
+}
+window.addEventListener('resize',()=>{
+ clearTimeout(meshResizeTimer);
+ meshResizeTimer=setTimeout(()=>scheduleMeshArrowLayout(),80);
+});
+
+function renderData(data){
+ lastData=data;const parsed=parseTables(data);liveAPs=parsed.aps;liveClients=parsed.clients;liveNodeData=Array.isArray(data.perNode)?data.perNode:[];
+ const stamp=(window.AndroidApp&&AndroidApp.getSnapshotTime)?AndroidApp.getSnapshotTime():'—';
+ const controller=liveAPs.find(a=>norm(a.role)==='controller')||liveAPs.find(a=>norm(a.name).includes('controller'))||null;
+ const agents=liveAPs.filter(a=>norm(a.role).includes('agent'));
+ document.getElementById('snapshotTime').textContent=stamp;
+ document.getElementById('controllerName').textContent=controller?.name||'Không xác định';
+ document.getElementById('controllerIp').textContent='IP '+(controller?.ip||'Chưa đọc được');document.getElementById('heroControllerIp').textContent=controller?.ip||'Chưa đọc được từ Router';
+ document.getElementById('apCount').textContent=liveAPs.length?liveAPs.length+' Access Point':'Chưa đọc được';
+ document.getElementById('clientCountHome').textContent=liveClients.length?liveClients.length+' Client':'Chưa đọc được Client';
+ document.getElementById('agentCountHome').textContent=agents.length+' Agent';
+ document.getElementById('controllerState').textContent=controller?'● Đọc từ Topology':'● Chưa xác định Controller';
+ document.getElementById('controllerState').className=controller?'status ctrl-online':'small ctrl-idle';
+ document.getElementById('snapshotSummary').textContent=`${liveAPs.length} AP · ${agents.length} Agent · ${liveClients.length} Clients`;
+ const nodes=document.getElementById('homeNodes');
+ nodes.innerHTML=liveAPs.length?liveAPs.map((a,i)=>{const ctrl=isControllerAp(a),wired=norm(a.backhaul).includes('eth');return `<div class="node clickable${ctrl?' is-controller':''}" onclick="openNodeModal(${i})"><div class="node-icon-wrap"><img class="node-app-icon" src="app-node-icon.png" alt="ZTE Mesh Manager"><span class="node-dot ${ctrl?'dot-root':'dot-agent'}"></span></div><div class="node-body"><div class="node-title-row"><strong>${esc(a.name)}</strong></div><div class="muted node-sub">${esc(a.ip||'IP chưa có')} · ${esc(a.role||'Role chưa có')}</div><div class="node-chips">${ctrl?'':`<span class="chip ${wired?'chip-lan':'chip-wifi'}">${esc(wired?'Cáp LAN':displayWifiBand(a.backhaul))}${a.linkSpeed?' · '+esc(displayLinkSpeed(a.linkSpeed)):''}</span>`}<span class="chip chip-client">${esc(nodeCountLabel(a))}</span></div></div><span class="node-detail-pill">Chi tiết ↗</span></div>`;}).join(''):'<div class="card empty">Không tìm thấy bảng ALL APs trong dữ liệu Topology. Không hiển thị dữ liệu mẫu.</div>';
+ const mesh=document.getElementById('meshList');mesh.innerHTML=liveAPs.length?renderMeshTree():'<div class="card empty">Chưa có dữ liệu AP.</div>';observeMeshLayout();scheduleMeshArrowLayout();
+ renderClients();
+ const badge=document.getElementById('liveBadge');const stale=!!(window.AndroidApp&&AndroidApp.isSnapshotStale());badge.textContent=stale?'DỮ LIỆU CŨ · KHÔNG TRỰC TUYẾN':'DỮ LIỆU ROUTER · ONLINE';applyLiveStatusColors(true,stale);
+}
+function showLocalNetworkSection(id){if(id==='dns'&&!(window.AndroidApp&&AndroidApp.isF6601p&&AndroidApp.isF6601p()))id='status';document.querySelectorAll('[data-localnet-page]').forEach(x=>x.classList.toggle('active',x.dataset.localnetPage===id));document.getElementById('localNetworkStatusPage').hidden=id!=='status';document.getElementById('localNetworkWlanPage').hidden=id!=='wlan';document.getElementById('localNetworkLanPage').hidden=id!=='lan';document.getElementById('localNetworkDnsPage').hidden=id!=='dns';if(id==='dns')loadDnsConfiguration();if(id==='lan')loadLanManagement();if(id==='status')loadLocalNetwork();}
+function localNetEsc(v){return esc(v===undefined||v===null?'':String(v));}
+function localNetIp(v){return !v||v==='0.0.0.0'?'Chưa có IP':v;}
+function localNetSsidLabel(alias,ssid){const a=String(alias||'').trim(),n=String(ssid||'').trim();return a&&n&&a!==n?`${a} · ${n}`:(a||n||'SSID —');}
+function localNetItem(title,meta,badge=''){return `<div class="localnet-item"><div class="row"><div class="localnet-title">${localNetEsc(title)}</div>${badge}</div><div class="localnet-meta">${meta}</div></div>`;}
+function localNetError(errors,key){return errors&&errors[key]?`<div class="notice">${localNetEsc(errors[key])}</div>`:'';}
+function renderLocalNetwork(data){
+ const root=document.getElementById('localNetworkContent');if(!root)return;
+ if(!data){root.innerHTML='<div class="card empty">Hãy đăng nhập Router để xem Local Network Status.</div>';return;}
+ if(data.error){root.innerHTML=`<div class="card empty">${localNetEsc(data.error)}</div>`;return;}
+ const errors=data.errors||{};
+ const wlan=Array.isArray(data.wlan)?data.wlan:[];
+ const ports=Array.isArray(data.lanPorts)?data.lanPorts:[];
+ const wifiClients=Array.isArray(data.wlanClients)?data.wlanClients:[];
+ const lanClients=Array.isArray(data.lanClients)?data.lanClients:[];
+ const wlanHtml=wlan.map(x=>localNetItem(localNetSsidLabel(x.alias,x.ssid)||x.id,`${localNetEsc(x.band||'Band chưa xác định')} · ${localNetEsc(x.bssid||'BSSID —')} · Channel ${localNetEsc(x.channel||'—')}<br>Security: ${localNetEsc(x.encryption||'—')}<br>Packets RX/TX: ${localNetEsc(x.packetsReceived||'0')} / ${localNetEsc(x.packetsSent||'0')} · Bytes RX/TX: ${localNetEsc(x.bytesReceived||'0')} / ${localNetEsc(x.bytesSent||'0')}`,`<span class="localnet-pill ${x.enabled&&x.radioOn?'':'off'}">${x.enabled&&x.radioOn?'ON':'OFF'}</span>`)).join('')||'<div class="empty">Không có WLAN Status.</div>';
+ const portsHtml=ports.map(x=>localNetItem(x.name||'LAN',`${localNetEsc(x.linkSpeed||'—')} Mbps · ${localNetEsc(x.duplex||'—')} · ${localNetEsc(x.mac||'MAC —')}<br>IP: ${localNetEsc(localNetIp(x.ip))} · IPv6: ${localNetEsc(x.ipv6||'—')}<br>Bytes RX/TX: ${localNetEsc(x.bytesReceived||'0')} / ${localNetEsc(x.bytesSent||'0')}`,`<span class="localnet-pill ${x.status==='Up'?'':'off'}">${x.status==='Up'?'UP':'No Link'}</span>`)).join('')||'<div class="empty">Không có LAN Status.</div>';
+ const wifiHtml=wifiClients.map(x=>localNetItem(x.name,`${localNetEsc(localNetIp(x.ip))} · ${localNetEsc(x.band||'Wi-Fi')} · ${localNetEsc(localNetSsidLabel(x.ssidAlias,x.ssid))}<br>MAC: ${localNetEsc(x.mac)}${x.ipv6?'<br>IPv6: '+localNetEsc(x.ipv6):''}`)).join('')||'<div class="empty">Không có WLAN Client đang hiển thị.</div>';
+ const lanHtml=lanClients.map(x=>localNetItem(x.name,`${localNetEsc(localNetIp(x.ip))} · ${localNetEsc(x.port||'LAN')}<br>MAC: ${localNetEsc(x.mac)}${x.ipv6?'<br>IPv6: '+localNetEsc(x.ipv6):''}`)).join('')||'<div class="empty">Không có LAN Client đang hiển thị.</div>';
+ root.innerHTML=`<div class="localnet-grid"><div class="localnet-card"><details><summary><span>WLAN Status</span><span class="localnet-count">${wlan.length} SSID</span></summary><div class="localnet-section-body">${localNetError(errors,'wlan')}${wlanHtml}</div></details></div><div class="localnet-card"><details><summary><span>LAN Information</span><span class="localnet-count">${ports.length} Port</span></summary><div class="localnet-section-body">${localNetError(errors,'lanPorts')}${portsHtml}</div></details></div><div class="localnet-card"><details><summary><span>WLAN Client Status</span><span class="localnet-count">${wifiClients.length} Client</span></summary><div class="localnet-section-body">${localNetError(errors,'wlanClients')}${wifiHtml}</div></details></div><div class="localnet-card"><details><summary><span>LAN Client Status</span><span class="localnet-count">${lanClients.length} Client</span></summary><div class="localnet-section-body">${localNetError(errors,'lanClients')}${lanHtml}</div></details></div></div>`;
+ const stamp=document.getElementById('localNetworkUpdated');if(stamp){let lang='vi';try{lang=localStorage.getItem('zmm.language')||'vi'}catch(_){}stamp.textContent=(lang==='en'?'Updated: ':lang==='zh-CN'?'更新时间：':'Cập nhật: ')+new Date(data.timestamp||Date.now()).toLocaleString();}
+}
+
+function updateDnsTabVisibility(){const tab=document.getElementById('dnsSubtab');const show=!!(window.AndroidApp&&AndroidApp.isF6601p&&AndroidApp.isF6601p());if(tab)tab.hidden=!show;if(!show&&document.getElementById('localNetworkDnsPage')){document.getElementById('localNetworkDnsPage').hidden=true;if(document.getElementById('localNetworkDnsPage').hidden)showLocalNetworkSection('status');}}
+function loadLanManagement(){const root=document.getElementById('lanManagementContent');if(root){root.innerHTML='<div class="card empty">Đang đọc LAN Management…</div>';translateSubtree(root,currentLanguage());}if(window.AndroidApp&&AndroidApp.refreshLanManagement)AndroidApp.refreshLanManagement();else if(root){root.innerHTML='<div class="card empty">LAN API chưa sẵn sàng.</div>';translateSubtree(root,currentLanguage());}}
+function lanField(label,value){return `<div class="localnet-meta"><span>${localNetEsc(label)}:</span> <b>${localNetEsc(value??'—')}</b></div>`;}
+function formatLeaseDuration(raw){if(raw===null||raw===undefined)return '—';const value=String(raw).trim();if(!value||value==='-1')return '—';const match=value.match(/-?\d+(?:\.\d+)?/);if(!match)return value;const n=Number(match[0]);if(!Number.isFinite(n)||n<0)return '—';const sec=Math.floor(n),h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':');}
+function renderLanManagement(data){const root=document.getElementById('lanManagementContent');if(!root)return;if(data.error){root.innerHTML=`<div class="notice">${localNetEsc(data.error)}</div><button class="action secondary" onclick="loadLanManagement()">↻ Tải lại</button>`;translateSubtree(root,currentLanguage());return;}
+const leases=Array.isArray(data.leases)?data.leases:[],bindings=Array.isArray(data.bindings)?data.bindings:[],ports=Array.isArray(data.portControl)?data.portControl:[],cfg=data.dhcpServer||{};
+const leaseRows=leases.map(x=>`<div class="localnet-item"><b>${localNetEsc(x.hostName||'Unnamed device')}</b>${lanField('IP Address',x.ip)}${lanField('MAC Address',x.mac)}${lanField('Port',x.port)}${lanField(data.model==='HV3601P'?'Remaining Lease':'Expired Time',formatLeaseDuration(x.expires))}</div>`).join('')||'<div class="empty">Không có DHCP lease.</div>';
+if(data.model==='HV3601P'){
+ root.innerHTML=`<div class="localnet-grid"><div class="localnet-card"><details><summary><span>Allocated Address (DHCP)</span><span class="localnet-count">${leases.length} Client</span></summary><div class="localnet-section-body">${leaseRows}</div></details></div><div class="localnet-card"><details><summary><span>DHCP Server</span><span class="localnet-count">${cfg.enabled?'Enabled':'Disabled'}</span></summary><div class="localnet-section-body"><div class="localnet-meta">Status: ${cfg.enabled?'Enabled':'Disabled'}</div>${lanField('LAN IP Address',cfg.ipAddress)}${lanField('Subnet Mask',cfg.subnetMask)}${lanField('DHCP Start IP Address',cfg.minAddress)}${lanField('DHCP End IP Address',cfg.maxAddress)}${lanField('ISP DNS',cfg.dnsServerSource==='1'?'On':cfg.dnsServerSource==='0'?'Off':'—')}${lanField('Primary DNS',cfg.dnsServer1)}${lanField('Secondary DNS',cfg.dnsServer2)}${lanField('Lease Time',cfg.leaseTime?formatLeaseDuration(cfg.leaseTime):'—')}</div></details></div></div>`;
+ translateSubtree(root,currentLanguage());
+ return;
+}
+const bindingRows=bindings.map(x=>`<div class="localnet-item"><div class="row" style="justify-content:space-between;gap:8px"><b>${localNetEsc(x.name)}</b><div class="row" style="gap:6px"><button class="action secondary" style="width:auto;padding:7px 10px" onclick="editDhcpBinding(decodeURIComponent('${dnsJs(x.id)}'),decodeURIComponent('${dnsJs(x.name)}'),decodeURIComponent('${dnsJs(x.ip)}'),decodeURIComponent('${dnsJs(x.mac)}'))">Edit</button><button class="action danger" style="width:auto;padding:7px 10px" onclick="deleteDhcpBinding('${dnsJs(x.id)}','${dnsJs(x.name)}','${dnsJs(x.ip)}','${dnsJs(x.mac)}')">Delete</button></div></div>${lanField('IP Address',x.ip)}${lanField('MAC Address',x.mac)}</div>`).join('')||'<div class="empty">Chưa có DHCP Binding.</div>';
+const portRows=ports.map(x=>`<div class="localnet-item"><b>${localNetEsc(x.port)}</b>${lanField('ProcFlag',x.procFlag)}<div class="localnet-meta">${localNetEsc(x.id)}</div></div>`).join('')||'<div class="empty">Không có dữ liệu DHCP Port Control.</div>';
+root.innerHTML=`<div class="localnet-grid">
+<div class="localnet-card"><details><summary><span>Allocated Address (DHCP)</span><span class="localnet-count">${leases.length} Client</span></summary><div class="localnet-section-body">${leaseRows}</div></details></div>
+<div class="localnet-card"><details><summary><span>DHCP Server</span><span class="localnet-count">${cfg.enabledKnown===false?'—':cfg.enabled?'Enabled':'Disabled'}</span></summary><div class="localnet-section-body"><div class="localnet-meta">Status: ${cfg.enabledKnown===false?'—':cfg.enabled?'Enabled':'Disabled'}</div>${lanField('Domain Name',cfg.domainName)}${lanField('LAN IP Address',cfg.ipAddress)}${lanField('Subnet Mask',cfg.subnetMask)}${lanField('DHCP Start IP Address',cfg.minAddress)}${lanField('DHCP End IP Address',cfg.maxAddress)}${lanField('ISP DNS',cfg.dnsServerSource==='1'?'On':cfg.dnsServerSource==='0'?'Off':'—')}${lanField('Primary DNS',cfg.dnsServer1)}${lanField('Secondary DNS',cfg.dnsServer2)}${lanField('Lease Time',cfg.leaseTime?formatLeaseDuration(cfg.leaseTime):'—')}${cfg.decodeErrors&&Object.keys(cfg.decodeErrors).length?'<div class="notice" style="margin-top:10px">Some encrypted DHCP fields could not be decoded. Refresh and check the Router session.</div>':''}</div></details></div>
+<div class="localnet-card"><details><summary><span>DHCP Binding</span><span class="localnet-count">${bindings.length} Binding</span></summary><div class="localnet-section-body"><div style="margin-top:8px">${bindingRows}</div><div class="divider" style="margin:12px 0"></div><b id="bindingFormTitle">Add DHCP Binding</b><input type="hidden" id="bindId" value=""><input id="bindName" placeholder="Name"><input id="bindIp" placeholder="IP Address · 192.168.1.100"><input id="bindMac" placeholder="MAC Address · AA:BB:CC:DD:EE:FF"><div class="row" style="gap:8px"><button class="action" id="bindingSubmit" onclick="submitDhcpBinding()">Add Binding</button><button class="action secondary" id="bindingCancel" style="display:none" onclick="cancelDhcpBindingEdit()">Cancel</button></div></div></details></div>
+<div class="localnet-card"><details><summary><span>DHCP Port Control</span><span class="localnet-count">${ports.length} Port</span></summary><div class="localnet-section-body">${portRows}</div></details></div>
+</div>`;translateSubtree(root,currentLanguage());}
+function editDhcpBinding(id,name,ip,mac){document.getElementById('bindId').value=id;document.getElementById('bindName').value=name;document.getElementById('bindIp').value=ip;document.getElementById('bindMac').value=mac;document.getElementById('bindingFormTitle').textContent='Edit DHCP Binding';document.getElementById('bindingSubmit').textContent='Apply Changes';document.getElementById('bindingCancel').style.display='';document.getElementById('bindName').focus();}
+function cancelDhcpBindingEdit(){document.getElementById('bindId').value='';document.getElementById('bindName').value='';document.getElementById('bindIp').value='';document.getElementById('bindMac').value='';document.getElementById('bindingFormTitle').textContent='Add DHCP Binding';document.getElementById('bindingSubmit').textContent='Add Binding';document.getElementById('bindingCancel').style.display='none';}
+function submitDhcpBinding(){const id=document.getElementById('bindId').value,name=document.getElementById('bindName').value.trim(),ip=document.getElementById('bindIp').value.trim(),mac=document.getElementById('bindMac').value.trim();if(!name||!ip||!mac){alert('Enter Name, IP Address and MAC Address.');return;}const action=id?'editBinding':'addBinding';if(!confirm(`${id?'Apply changes to':'Add'} DHCP Binding ${name} → ${ip}?`))return;AndroidApp.applyDhcpBinding(action,JSON.stringify({id,name,ip,mac}));}
+function deleteDhcpBinding(id,name,ip,mac){id=decodeURIComponent(id);name=decodeURIComponent(name);ip=decodeURIComponent(ip);mac=decodeURIComponent(mac);if(!confirm(`Delete DHCP Binding ${name} (${ip})?`))return;AndroidApp.applyDhcpBinding('deleteBinding',JSON.stringify({id,name,ip,mac}));}
+function loadDnsConfiguration(){const root=document.getElementById('dnsConfigContent');if(root){root.innerHTML='<div class="card empty">Đang đọc DNS Configuration…</div>';translateSubtree(root,currentLanguage());}if(window.AndroidApp&&AndroidApp.refreshDnsConfiguration)AndroidApp.refreshDnsConfiguration();else if(root){root.innerHTML='<div class="card empty">DNS API chưa sẵn sàng.</div>';translateSubtree(root,currentLanguage());}}
+function dnsField(label,id,value='',placeholder=''){return `<label class="small" for="${id}" style="display:block;margin:10px 0 5px">${label}</label><input class="dns-input" id="${id}" value="${localNetEsc(value||'')}" placeholder="${placeholder}" autocomplete="off">`;}
+function currentLanguage(){try{return localStorage.getItem('zmm.language')||'vi'}catch(_){return 'vi';}}
+function dnsJs(v){return encodeURIComponent(String(v??'')).replace(/'/g,'%27');}
+function renderDnsConfiguration(data){
+ const root=document.getElementById('dnsConfigContent');if(!root)return;
+ if(data.error){root.innerHTML=`<div class="notice">${localNetEsc(data.error)}</div><button class="action secondary" onclick="loadDnsConfiguration()">↻ Tải lại</button>`;translateSubtree(root,currentLanguage());return;}
+ const hosts=Array.isArray(data.hosts)?data.hosts:[];
+ const hostRows=hosts.map(h=>`<div class="localnet-item"><div class="row" style="justify-content:space-between;align-items:center;gap:8px"><b>${localNetEsc(h.hostName)}</b><div class="row" style="gap:6px"><button class="action secondary" style="width:auto;padding:7px 10px" onclick="editDnsHost(decodeURIComponent('${dnsJs(h.id)}'),decodeURIComponent('${dnsJs(h.hostName)}'),decodeURIComponent('${dnsJs(h.ipAddress)}'))">Edit</button><button class="action danger" style="width:auto;padding:7px 10px" onclick="deleteDnsHost(decodeURIComponent('${dnsJs(h.id)}'),decodeURIComponent('${dnsJs(h.hostName)}'),decodeURIComponent('${dnsJs(h.ipAddress)}'))">Delete</button></div></div><div class="localnet-meta">${localNetEsc(h.ipAddress)} · ${localNetEsc(h.id)}</div></div>`).join('')||'<div class="empty">Chưa có Host Name tĩnh.</div>';
+ root.innerHTML=`<div class="localnet-grid">
+ <div class="localnet-card"><details><summary><span>Domain Name</span></summary><div class="localnet-section-body">${dnsField('Domain Name','dnsDomain',data.domainName)}<button class="action" onclick="applyDnsDomain()">Apply Domain Name</button></div></details></div>
+ <div class="localnet-card"><details><summary><span>DNS Server</span></summary><div class="localnet-section-body">${dnsField('IPv4 DNS Server 1','dnsIpv4a',data.ipv4Primary)}${dnsField('IPv4 DNS Server 2','dnsIpv4b',data.ipv4Secondary)}${dnsField('IPv6 DNS Server 1','dnsIpv6a',data.ipv6Primary)}${dnsField('IPv6 DNS Server 2','dnsIpv6b',data.ipv6Secondary)}<div class="notice" style="margin:10px 0">Changing DNS Server may affect domain name resolution for all devices on this network.</div><button class="action" onclick="applyDnsServers()">Apply DNS Server</button></div></details></div>
+ <div class="localnet-card"><details><summary><span>Host Name</span><span class="localnet-count">${hosts.length} Host</span></summary><div class="localnet-section-body"><div style="margin-top:8px">${hostRows}</div><div class="divider" style="margin:12px 0"></div><b id="dnsHostFormTitle">Add Host Name</b><input type="hidden" id="dnsHostId" value="">${dnsField('Host Name','dnsHostName','','Example: nas.home')}${dnsField('IP Address','dnsHostIp','','192.168.1.100')}<div class="row" style="gap:8px"><button class="action" id="dnsHostSubmit" onclick="submitDnsHost()">Add Host Name</button><button class="action secondary" id="dnsHostCancel" style="display:none" onclick="cancelDnsHostEdit()">Cancel</button></div></div></details></div></div>`;
+ translateSubtree(root,currentLanguage());
+}
+function applyDnsDomain(){const v=document.getElementById('dnsDomain').value.trim();if(!confirm('Apply Domain Name?'))return;AndroidApp.applyDnsConfiguration('domain',JSON.stringify({domainName:v}));}
+function applyDnsServers(){if(!confirm(translateTextValue('Changing DNS Server may interrupt Internet access or domain name resolution for devices. Continue?',currentLanguage())))return;AndroidApp.applyDnsConfiguration('dnsServer',JSON.stringify({ipv4Primary:document.getElementById('dnsIpv4a').value,ipv4Secondary:document.getElementById('dnsIpv4b').value,ipv6Primary:document.getElementById('dnsIpv6a').value,ipv6Secondary:document.getElementById('dnsIpv6b').value}));}
+function editDnsHost(id,hostName,ipAddress){document.getElementById('dnsHostId').value=id;document.getElementById('dnsHostName').value=hostName;document.getElementById('dnsHostIp').value=ipAddress;document.getElementById('dnsHostFormTitle').textContent='Edit Host Name';document.getElementById('dnsHostSubmit').textContent='Apply Changes';document.getElementById('dnsHostCancel').style.display='';document.getElementById('dnsHostName').focus();}
+function cancelDnsHostEdit(){document.getElementById('dnsHostId').value='';document.getElementById('dnsHostName').value='';document.getElementById('dnsHostIp').value='';document.getElementById('dnsHostFormTitle').textContent='Add Host Name';document.getElementById('dnsHostSubmit').textContent='Add Host Name';document.getElementById('dnsHostCancel').style.display='none';}
+function submitDnsHost(){const id=document.getElementById('dnsHostId').value,hostName=document.getElementById('dnsHostName').value.trim(),ipAddress=document.getElementById('dnsHostIp').value.trim();if(!hostName||!ipAddress){alert('Host Name và IP Address là bắt buộc.');return;}if(!confirm(`${id?'Apply changes to':'Add'} ${hostName} → ${ipAddress}?`))return;AndroidApp.applyDnsConfiguration(id?'updateHost':'addHost',JSON.stringify({id,hostName,ipAddress}));}
+function deleteDnsHost(id,hostName,ipAddress){if(!confirm(`Delete Host Name ${hostName} (${ipAddress})?`))return;AndroidApp.applyDnsConfiguration('deleteHost',JSON.stringify({id,hostName,ipAddress}));}
+function loadLocalNetwork(){const root=document.getElementById('localNetworkContent');if(root)root.innerHTML='<div class="card empty">Đang đọc Local Network Status…</div>';if(window.AndroidApp&&AndroidApp.refreshLocalNetwork){AndroidApp.refreshLocalNetwork();}else if(root){root.innerHTML='<div class="card empty">Chức năng Native API chưa sẵn sàng.</div>';}}
+function openDonate(){const el=document.getElementById('donateOverlay');if(el){el.classList.add('show');el.scrollTop=0;}document.querySelector('.tabs').style.display='none';}
+function isDonateOpen(){return !!document.getElementById('donateOverlay')?.classList.contains('show');}
+function handleAndroidBack(){if(isDonateOpen()){closeDonate();return true;}return false;}
+function closeDonate(){const el=document.getElementById('donateOverlay');if(el)el.classList.remove('show');document.querySelector('.tabs').style.display='';}
+function saveDonateQr(method){if(window.AndroidApp&&AndroidApp.saveDonateQr)AndroidApp.saveDonateQr(method);}
+function showDonateMethod(method){document.getElementById('donateVcb').classList.toggle('active',method==='vcb');document.getElementById('donateMomo').classList.toggle('active',method==='momo');}
+function copyDonate(value){if(window.AndroidApp&&AndroidApp.copyToClipboard)AndroidApp.copyToClipboard(value);else alert(value);}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='mesh')scheduleMeshArrowLayout();else stopMeshArrowAnimation();if(id==='localnet'){updateDnsTabVisibility();loadLocalNetwork();}}
+document.querySelectorAll('.tab').forEach(x=>x.addEventListener('click',()=>showPage(x.dataset.page)));
+function openAdmin(){if(window.AndroidApp)AndroidApp.openAdmin();}
+function updateAuthControls(){let logged=false;try{logged=!!(window.AndroidApp&&AndroidApp.isLoggedIn&&AndroidApp.isLoggedIn());}catch(_){}const homeLogin=document.getElementById('homeLoginButton'),toolsLogin=document.getElementById('toolsLoginButton'),toolsLogout=document.getElementById('toolsLogoutButton');if(homeLogin)homeLogin.hidden=logged;if(toolsLogin)toolsLogin.hidden=logged;if(toolsLogout)toolsLogout.hidden=!logged;}
+
+function clearRenderedData(){
+ lastData=null;liveAPs=[];liveClients=[];liveNodeData=[];
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ set('controllerName','Chưa đọc được');set('controllerIp','IP —');set('heroControllerIp','Chưa đọc được từ Router');
+ set('apCount','— Access Point');set('clientCountHome','Chưa có dữ liệu Client');set('agentCountHome','— Agent');
+ set('controllerState','● Chưa đồng bộ');set('snapshotSummary','Chưa có dữ liệu Router.');
+ const home=document.getElementById('homeNodes');if(home)home.innerHTML='<div class="card empty">Đăng nhập Router để bắt đầu đồng bộ.</div>';
+ stopMeshArrowAnimation();const mesh=document.getElementById('meshList');if(mesh)mesh.innerHTML='<div class="card empty">Chưa có dữ liệu AP.</div>';
+ const clients=document.getElementById('clientList');if(clients)clients.innerHTML='<div class="card empty">Chưa có dữ liệu Client.</div>';
+ const allAp=document.getElementById('allApList');if(allAp)allAp.innerHTML='<div class="empty">Chưa có dữ liệu AP.</div>';
+ const modal=document.getElementById('modalNodeClients');if(modal)modal.innerHTML='';
+}
+function updateRouterIdentity(){
+ const el=document.getElementById('routerIdentity');
+ if(!el)return;
+ let model='HV3601P v9.3';
+ try{if(window.AndroidApp&&AndroidApp.getRouterDisplayName)model=AndroidApp.getRouterDisplayName()||model;}catch(_){}
+ let suffix='';
+ try{
+  const raw=window.AndroidApp&&AndroidApp.getRouterInfoJson?AndroidApp.getRouterInfoJson():'';
+  const info=raw?JSON.parse(raw):null;
+  if(info&&!info.error){
+   if(String(model).toUpperCase().includes('HV3601P')){
+    if(info.workMode) suffix=String(info.workMode);
+   }else if(String(model).toUpperCase().includes('F6601P')){
+    if(info.softwareVersion) suffix=String(info.softwareVersion);
+   }
+  }
+ }catch(_){}
+ // Do not show a guessed mode while Router Information is unavailable.
+ el.innerHTML=esc(model)+(suffix?' · <span data-no-translate>'+esc(suffix)+'</span>':'');
+}
+
+function formatUptime(raw){
+ const n=Number(raw);if(!Number.isFinite(n)||n<0)return '—';
+ const days=Math.floor(n/86400),hours=Math.floor((n%86400)/3600),mins=Math.floor((n%3600)/60),secs=Math.floor(n%60);
+ return `${days}d ${String(hours).padStart(2,'0')}h ${String(mins).padStart(2,'0')}m ${String(secs).padStart(2,'0')}s`;
+}
+function infoRow(label,value,noTranslate=false){
+ if(value===undefined||value===null||String(value).trim()==='')return '';
+ const lang=(()=>{try{return localStorage.getItem('zmm.language')||'vi'}catch(_){return 'vi'}})();
+ const labels={
+  'Model':['Model','型号'],'Serial Number':['Số serial','序列号'],
+  'Hardware Version':['Phiên bản phần cứng','硬件版本'],'Software Version':['Phiên bản phần mềm','软件版本'],
+  'Batch No.':['Batch No.','批次号'],'Boot Version':['Phiên bản Boot','Boot 版本'],
+  'Manufacturer':['Nhà sản xuất','制造商'],'Work Mode':['Chế độ hoạt động','工作模式'],'Version Date':['Ngày phiên bản','版本日期'],
+  'CPU Usage':['Mức sử dụng CPU','CPU 使用率'],'Memory Usage':['Mức sử dụng bộ nhớ','内存使用率'],
+  'System Up Time':['Thời gian hoạt động','系统运行时间']
+ };
+ const shown=labels[label]?(lang==='en'?label:labels[label][lang==='zh-CN'?1:0]):label;
+ return `<div class="row" style="justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)"><span class="muted">${esc(shown)}</span><b ${noTranslate?'data-no-translate':''} style="text-align:right;overflow-wrap:anywhere">${esc(value)}</b></div>`;
+}
+function toggleRouterInfo(){const content=document.getElementById('routerInfoContent'),button=document.getElementById('routerInfoToggle'),chevron=document.getElementById('routerInfoChevron');if(!content||!button)return;const willOpen=content.hidden;content.hidden=!willOpen;button.setAttribute('aria-expanded',String(willOpen));if(chevron)chevron.textContent=willOpen?'▾':'▸';}
+function renderRouterInfo(){
+ const el=document.getElementById('routerInfoContent');if(!el||!window.AndroidApp)return;
+ let raw='';try{raw=AndroidApp.getRouterInfoJson?AndroidApp.getRouterInfoJson():''}catch(_){}
+ if(!raw){el.textContent='Chưa có dữ liệu Router Information.';return;}
+ let d;try{d=JSON.parse(raw)}catch(_){el.textContent='Router Information không đúng định dạng.';return;}
+ if(d.error){el.textContent='Không đọc được Router Information: '+d.error;return;}
+ const rows=[
+  infoRow('Model',d.model),infoRow('Serial Number',d.serialNumber),
+  infoRow('Hardware Version',d.hardwareVersion),infoRow('Software Version',d.softwareVersion),
+  infoRow('Batch No.',d.softwareVersionExtent),infoRow('Boot Version',d.bootVersion),
+  infoRow('Manufacturer',d.manufacturer),infoRow('Work Mode',d.workMode,true),infoRow('Version Date',d.versionDate),
+  infoRow('CPU Usage',d.cpuUsage!==undefined&&d.cpuUsage!==''?d.cpuUsage+'%':''),
+  ...(Array.isArray(d.cpuCores)?d.cpuCores.map(c=>infoRow(((()=>{try{return localStorage.getItem('zmm.language')==='vi'?'CPU lõi ':'CPU Core '}catch(_){return 'CPU Core '}})())+c.core,c.usage+'%')):[]),
+  infoRow('Memory Usage',d.memoryUsage!==undefined&&d.memoryUsage!==''?d.memoryUsage+'%':''),
+  infoRow('System Up Time',formatUptime(d.uptimeSeconds))
+ ].filter(Boolean).join('');
+ const warnings=Array.isArray(d.warnings)?d.warnings.filter(Boolean):[];
+ el.innerHTML=(rows||'Router chưa trả về trường thông tin nào.')+
+  (warnings.length?'<div class="small muted" style="margin-top:8px">Ghi chú: '+warnings.map(esc).join(' · ')+'</div>':'');
+}
+function refreshSnapshot(){if(!window.AndroidApp)return;renderRouterInfo();updateRouterIdentity();updateAuthControls();const raw=AndroidApp.getSnapshotJson(),time=AndroidApp.getSnapshotTime(),status=AndroidApp.getAutoStatus(),url=AndroidApp.getAutoUrl();let lang='vi';try{lang=localStorage.getItem('zmm.language')||'vi'}catch(_){}document.getElementById('snapshotTime').textContent=time;document.getElementById('autoStatus').textContent=localizeAutoStatus(status,time,'auto',lang);document.getElementById('liveNotice').textContent=localizeAutoStatus(status,time,'notice',lang);const badge=document.getElementById('liveBadge');const stale=!!AndroidApp.isSnapshotStale();badge.textContent=translateTextValue(raw?(stale?'DỮ LIỆU CŨ · KHÔNG TRỰC TUYẾN':'DỮ LIỆU ROUTER · ONLINE'):'CHƯA CÓ DỮ LIỆU',lang);applyLiveStatusColors(!!raw,stale);if(raw){try{const data=JSON.parse(raw);renderData(data);const summary=document.getElementById('snapshotSummary');if(summary){const l=localStorage.getItem('zmm.language')||'vi';summary.textContent=translateTextValue(summary.textContent,l);}document.getElementById('snapshotTime').textContent=time;}catch(e){document.getElementById('snapshotSummary').textContent='Snapshot không đúng định dạng.';}}else{clearRenderedData();document.getElementById('snapshotSummary').textContent=translateTextValue(status|| (url?'Đã kết nối Router nhưng chưa nhận được dữ liệu API.':'Hãy đăng nhập Router để bắt đầu đồng bộ Mesh.'),lang);}}
+
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const TAB_LABELS={vi:{home:'Tổng quan',mesh:'Sơ đồ kết nối',clients:'Thiết bị',localnet:'Mạng nội bộ',tools:'Công cụ'},en:{home:'Dashboard',mesh:'Topology',clients:'Clients',localnet:'Local Network',tools:'Tools'},'zh-CN':{home:'总览',mesh:'网络拓扑',clients:'客户端',localnet:'本地网络',tools:'工具'}};
+const UI_TEXT={
+'Thiết lập ban đầu':['Initial setup','初始设置'],
+'Chọn ngôn ngữ và loại Router một lần. Bạn có thể thay đổi lại trong Tools.':['Choose your language and Router model once. You can change them later in Tools.','一次性选择语言和路由器型号。之后可在 Tools 中更改。'],
+'1. Chọn ngôn ngữ / Language':['1. Choose language','1. 选择语言'],
+'2. Chọn loại Router':['2. Choose Router model','2. 选择路由器型号'],
+'Tiếp tục →':['Continue →','继续 →'],
+'ZTE HV3601P · IP mặc định':['ZTE HV3601P · Default IP','ZTE HV3601P · 默认 IP'],
+'ZTE F6601P · IP mặc định':['ZTE F6601P · Default IP','ZTE F6601P · 默认 IP'],'Firmware FPT':['FPT firmware','FPT 固件'],'Firmware VT9.3.10P2N7':['VT9.3.10P2N7 firmware','VT9.3.10P2N7 固件'],'IP mặc định:':['Default IP:','默认 IP：'],'✓ Đã hỗ trợ':['✓ Supported','✓ 已支持'],
+'Xin chào 👋':['Hello 👋','你好 👋'],'MẠNG GIA ĐÌNH':['HOME NETWORK','家庭网络'],'Chọn loại Router':['Select Router model','选择路由器型号'],'↻ Khởi động lại Router':['↻ Reboot Router','↻ 重启路由器'],'Khởi động lại Router':['Reboot Router','重启路由器'],
+'Quản lý hệ thống Mesh ZTE tại địa chỉ Controller':['Manage the ZTE Mesh system at Controller address','管理位于主控制器地址的 ZTE Mesh 网络'],
+'Chưa đọc được từ Router':['Not read from Router','尚未从路由器读取'],'Chưa đọc được từ Router.':['Not read from Router.','尚未从路由器读取。'],'Controller · từ Topology':['Controller · from Topology','主控制器 · 来自网络拓扑'],'Dữ liệu Mesh · từ Topology':['Mesh data · from Topology','Mesh 数据 · 来自网络拓扑'],
+'Chưa đọc được':['Unavailable','无法读取'],'● Chưa đồng bộ':['● Not synchronized','● 尚未同步'],'Dữ liệu Mesh · từ Topology':['Mesh data · from Topology','Mesh 数据 · 来自网络拓扑'],
+'Thiết bị mạng · đọc trực tiếp từ ALL APs':['Network devices · read directly from all Access Points','网络设备 · 直接读取所有接入点'],'ALL AP':['All Access Points','所有接入点'],'All Access Points':['All Access Points','所有接入点'],'Chi tiết ↗':['Details ↗','详情 ↗'],'Controller gốc':['Main controller','主控制器'],'Số Client':['Client count','客户端数量'],'Đang tải…':['Loading…','正在加载…'],
+'giây':['sec','秒'],'↻ Tải lại':['↻ Refresh','↻ 刷新'],'Đăng nhập Router và mở Topology để bắt đầu đồng bộ.':['Log in to the Router and open Topology to start synchronization.','登录路由器并打开网络拓扑以开始同步。'],
+'Chưa có dữ liệu Topology. Các thông tin bên dưới chỉ xuất hiện sau khi Router phản hồi; ứng dụng không dùng số liệu từ ảnh chụp.':['No Topology data. The information below appears only after the Router responds; the app does not use values from screenshots.','暂无网络拓扑数据。以下信息仅在路由器返回数据后显示；应用不会使用截图中的数据。'],
+'Kết nối / đăng nhập Router ↗':['Connect / log in to Router ↗','连接 / 登录路由器 ↗'],'Trạng thái đồng bộ':['Synchronization status','同步状态'],'Chưa có dữ liệu':['No data','暂无数据'],'Chưa nhận được dữ liệu từ Router.':['No data received from Router.','尚未收到路由器数据。'],
+'Mesh · Access Points từ Router':['Mesh · Access Points from Router','Mesh · 路由器接入点'], 'Chưa có dữ liệu AP.':['No AP data.','暂无 AP 数据。'],
+'Clients · thiết bị đang kết nối':['Clients · connected devices','客户端 · 已连接设备'],'Clients theo từng điểm truy cập':['Clients by AP','按 AP 查看客户端'],'Tất cả điểm truy cập':['All Access Points','所有接入点'],'Mọi kết nối':['All connections','所有连接'],'Mọi chất lượng RSSI':['All RSSI levels','所有 RSSI 信号等级'],'Tên điểm truy cập / IP':['AP name / IP','AP 名称 / IP'],'Vai trò':['Role','角色'],'Thiết bị đang kết nối':['Connected devices','已连接设备'],'Thiết bị mạng':['Network devices','网络设备'],'Tìm tên, IP hoặc MAC…':['Search name, IP or MAC…','搜索名称、IP 或 MAC…'],'Tất cả băng tần':['All bands','所有频段'],'Tất cả điểm truy cập':['All Access Points','所有接入点'],'Mọi kết nối':['All connections','所有连接'],'Wi-Fi':['Wi-Fi','无线网络'],'LAN':['LAN','有线网络'],'Mọi chất lượng RSSI':['All RSSI levels','所有 RSSI 信号等级'],'Tốt (≥ -55 dBm)':['Good (≥ -55 dBm)','良好 (≥ -55 dBm)'],'Trung bình (-67 đến -56 dBm)':['Fair (-67 to -56 dBm)','一般 (-67 至 -56 dBm)'],'Yếu (< -67 dBm)':['Weak (< -67 dBm)','较弱 (< -67 dBm)'],'Chưa có RSSI':['No RSSI','暂无 RSSI'],'Clients theo từng điểm truy cập':['Clients by AP','按 AP 查看客户端'],'Chưa có dữ liệu Client.':['No Client data.','暂无客户端数据。'],'All Access Points':['All Access Points','所有接入点'],'Công cụ':['Tools','工具'],
+'Kết nối Router':['Router Connection','路由器连接'],
+'Status':['Status','状态'],
+'Cáp LAN':['LAN Cable','网线'],
+'Local Network':['Local Network','本地网络'],'WLAN':['WLAN','无线网络'],
+'Local Network Status':['Local Network Status','本地网络状态'],
+'WLAN Status':['WLAN Status','WLAN 状态'],
+'LAN Information':['LAN Port Information','LAN 端口信息'],
+'WLAN Client Status':['WLAN Client Status','WLAN 客户端状态'],
+'LAN Client Status':['LAN Client Status','LAN 客户端状态'],
+'Updated:':['Updated:','更新时间：'],
+'Band chưa xác định':['Unknown band','未知频段'],
+'BSSID —':['BSSID —','BSSID —'],
+'Channel':['Channel','信道'],
+'Security:':['Security:','安全方式：'],
+'Packets RX/TX:':['Packets RX/TX:','收发数据包：'],
+'Bytes RX/TX:':['Bytes RX/TX:','收发字节：'],
+'IP:':['IP:','IP：'],
+'IPv6:':['IPv6:','IPv6：'],
+'MAC:':['MAC:','MAC：'],
+'No Link':['No Link','未连接'],
+'ON':['ON','开启'],
+'OFF':['OFF','关闭'],
+'UP':['UP','已连接'],
+'Port':['Port','端口'],
+'Client':['Client','客户端'],
+'WLAN configuration sẽ được nghiên cứu và tích hợp ở phiên bản sau.':['WLAN configuration will be researched and added in a future version.','WLAN 配置功能将在后续版本中研究并集成。'],
+'LAN configuration sẽ được nghiên cứu và tích hợp ở phiên bản sau.':['LAN configuration will be researched and added in a future version.','LAN 配置功能将在后续版本中研究并集成。'],
+'Đang đọc Local Network Status…':['Loading Local Network Status…','正在读取本地网络状态…'],'Đang đọc LAN Management…':['Loading LAN Management…','正在读取 LAN 管理…'],'Đang đọc DNS Configuration…':['Loading DNS Configuration…','正在读取 DNS 配置…'],'WLAN configuration sẽ được nghiên cứu và tích hợp ở phiên bản sau.':['WLAN configuration will be researched and added in a future version.','WLAN 配置功能将在后续版本中研究并集成。'],'LAN configuration sẽ được nghiên cứu và tích hợp ở phiên bản sau.':['LAN configuration will be researched and added in a future version.','LAN 配置功能将在后续版本中研究并集成。'],'Đang đọc Local Network Status…':['Loading Local Network Status…','正在读取本地网络状态…'],'Đang đọc LAN…':['Loading LAN…','正在读取 LAN…'],'Đang đọc thông tin LAN…':['Loading LAN information…','正在读取 LAN 信息…'],'Đang đọc cấu hình DNS…':['Loading DNS configuration…','正在读取 DNS 配置…'],
+'Chức năng Native API chưa sẵn sàng.':['The Local Network API is not available yet.','本地网络 API 尚未就绪。'],
+'Đăng nhập Router để đọc Local Network Status.':['Log in to the Router to view Local Network Status.','请登录路由器以查看本地网络状态。'],
+'Hãy đăng nhập Router để xem Local Network Status.':['Log in to the Router to view Local Network Status.','请登录路由器以查看本地网络状态。'],
+'Không có WLAN Status.':['No WLAN status data.','暂无 WLAN 状态数据。'],
+'Không có LAN Status.':['No LAN status data.','暂无 LAN 状态数据。'],
+'Không có WLAN Client đang hiển thị.':['No Wi-Fi clients to display.','没有可显示的 WLAN 客户端。'],
+'Không có LAN Client đang hiển thị.':['No LAN clients to display.','没有可显示的 LAN 客户端。'],
+'Band chưa xác định':['Unknown band','未知频段'],
+'Chưa có IP':['No IP address','暂无 IP 地址'],
+'Không có dữ liệu AP.':['No AP data.','暂无 AP 数据。'],
+'Đang tải…':['Loading…','正在加载…'],
+'Đăng nhập / quản lý phiên':['Log in / manage session','登录 / 管理会话'],'Router Information':['Router Information','路由器信息'],'Góp ý ứng dụng':['App feedback','应用反馈'],'Gửi góp ý, báo lỗi hoặc đề xuất tính năng để cải thiện ZTE Mesh Manager.':['Send feedback, report bugs or suggest features to improve ZTE Mesh Manager.','发送反馈、报告错误或提出功能建议，帮助改进 ZTE Mesh Manager。'],'Sao chép email':['Copy email','复制邮箱'],'Đăng nhập Router để đọc thông tin thiết bị và hệ thống.':['Log in to read device and system information.','登录以读取设备和系统信息。'],'Chưa có dữ liệu Router Information.':['No Router Information data yet.','暂无路由器信息数据。'],'Router Information không đúng định dạng.':['Router Information has an invalid format.','路由器信息格式无效。'],'Không đọc được Router Information:':['Could not read Router Information:','无法读取路由器信息：'],'Cập nhật':['Refresh','刷新'],'Làm mới ngay':['Refresh Now','立即刷新'],'Đăng xuất Router':['Log out from Router','退出路由器登录'],'Tự động đồng bộ mỗi 240 giây khi ứng dụng ở foreground.':['Automatically sync every 240 seconds while the app is in the foreground.','应用处于前台时每 240 秒自动同步。'],
+'Support Development':['Support Development','支持项目开发'],'Help support the continued development and maintenance of ZTE Mesh Manager.':['Help support the continued development and maintenance of ZTE Mesh Manager.','帮助支持 ZTE Mesh Manager 的持续开发与维护。'],'Support Development ↗':['Support Development ↗','支持项目开发 ↗'],'Support ZTE Mesh Manager':['Support ZTE Mesh Manager','支持 ZTE Mesh Manager'],'How your support helps':['How your support helps','您的支持将帮助我们'],'Donations are voluntary. The app remains free and all features are available without donating.':['Donations are voluntary. The app remains free and all features are available without donating.','捐赠完全自愿。应用始终免费，所有功能无需捐赠即可使用。'],'Choose a donation method':['Choose a donation method','选择捐赠方式'],'Bank transfer':['Bank transfer','银行转账'],'E-wallet':['E-wallet','电子钱包'],'Account holder':['Account holder','账户持有人'],'Account number':['Account number','账号'],'Payment network':['Payment network','支付网络'],'Copy account number':['Copy account number','复制账号'],'Copy phone number':['Copy phone number','复制手机号'],'Save Vietcombank QR image':['Save Vietcombank QR image','保存 Vietcombank 收款二维码'],'Save MoMo QR image':['Save MoMo QR image','保存 MoMo 收款二维码'],'Back':['Back','返回'],'Vietcombank QR image saved.':['Vietcombank QR image saved.','Vietcombank 收款二维码已保存。'],'MoMo QR image saved.':['MoMo QR image saved.','MoMo 收款二维码已保存。'],'Support ZTE Mesh Manager':['Support ZTE Mesh Manager','支持 ZTE Mesh Manager'],'Help us improve compatibility and reliability across more ZTE Mesh devices.':['Help us improve compatibility and reliability across more ZTE Mesh devices.','帮助我们提升 ZTE Mesh 设备的兼容性与可靠性。'],'How your support helps':['How your support helps','您的支持将帮助我们'],'Purchase additional ZTE Mesh routers for real-world testing':['Purchase additional ZTE Mesh routers for real-world testing','购买更多 ZTE Mesh 路由器用于实际测试'],'Test features and identify bugs on physical devices':['Test features and identify bugs on physical devices','在真实设备上测试功能并发现问题'],'Improve compatibility across models and firmware versions':['Improve compatibility across models and firmware versions','提升不同型号和固件版本的兼容性'],'Maintain and improve the application':['Maintain and improve the application','维护并改进应用程序'],'Donations are voluntary. The app remains free and all features are available without donating.':['Donations are voluntary. The app remains free and all features are available without donating.','捐赠完全自愿。应用始终免费，所有功能无需捐赠即可使用。'],'Choose a donation method':['Choose a donation method','选择捐赠方式'],'Bank transfer':['Bank transfer','银行转账'],'E-wallet':['E-wallet','电子钱包'],'Account holder':['Account holder','账户持有人'],'Account number':['Account number','账号'],'Bank':['Bank','银行'],'Payment network':['Payment network','支付网络'],'Copy account number':['Copy account number','复制账号'],'Vietcombank':['Vietcombank','越南外贸银行'],'MoMo':['MoMo','MoMo'],'Edit DHCP Binding':['Edit DHCP Binding','编辑 DHCP 绑定'],'Apply Changes':['Apply Changes','应用更改'],'Dự án trên GitHub':['GitHub project','GitHub 项目'],'Theo dõi mã nguồn, cập nhật và các phiên bản mới của ZTE Mesh Manager.':['Follow the source code, updates and new releases of ZTE Mesh Manager.','关注 ZTE Mesh Manager 的源代码、更新和新版本。'],'Mở GitHub ↗':['Open GitHub ↗','打开 GitHub ↗'],'Giao diện / Appearance':['Appearance','外观'],'Chọn giao diện sáng, tối hoặc đen AMOLED.':['Choose light, dark or AMOLED black appearance.','选择浅色、深色或 AMOLED 黑色外观。'],'Sáng / Light':['Light','浅色'],'Tối / Dark':['Dark','深色'],'Đen AMOLED / AMOLED black':['AMOLED black','AMOLED 黑色'],'Ngôn ngữ / Language':['Language','语言'],'Toàn bộ giao diện được dịch; thuật ngữ kỹ thuật giữ nguyên bằng tiếng Anh.':['The entire interface is localized; technical terms remain in English.','整个界面均已本地化；技术术语采用通俗易懂的中文表达。'],'Đang khóa cho đến khi xác minh được lệnh điều khiển an toàn.':['Locked until a safe control command is verified.','在确认控制指令安全之前，此功能保持禁用。'],
+'NODE INFORMATION':['NODE INFORMATION','节点信息'],'Thiết bị đang kết nối':['Connected devices','已连接设备'],'Chưa có dữ liệu chi tiết của Node.':['No detailed data for this Node.','暂无此节点的详细数据。'],'Chọn ngôn ngữ / Select language':['Select language','选择语言'],'Chọn ngôn ngữ cho toàn bộ giao diện. Bạn có thể đổi lại trong Tools.':['Choose the app language. You can change it later in Tools.','请选择应用语言。之后可在“工具”中更改。'],
+'Vai trò':['Role','角色'],'Tên điểm truy cập / IP':['AP name / IP','AP 名称 / IP'],'Đăng nhập Router để bắt đầu đồng bộ.':['Log in to the Router to start synchronization.','登录路由器以开始同步。'],'Không có Client phù hợp bộ lọc.':['No Clients match the filters.','没有符合筛选条件的客户端。'],'Không có Client đang kết nối.':['No Clients connected.','当前没有客户端连接。'],'Không có thiết bị nào đang kết nối với Node này.':['No devices are connected to this Node.','此节点当前没有设备连接。'],'Chưa có Client đọc được cho AP này.':['No readable Clients for this AP.','此 AP 暂无可读取的客户端。'],'Chưa có dữ liệu AP.':['No AP data.','暂无 AP 数据。'],'Thiết bị':['Device','设备'],'Tốt':['Good','良好'],'Trung bình':['Fair','一般'],'Yếu':['Weak','较弱'],
+'dữ liệu đọc từ popup chi tiết của Node':['data read from this Node detail popup','数据读取自此节点详情弹窗'],'Dữ liệu được đọc riêng từ popup chi tiết của AP này.':['Data is read separately from this AP detail popup.','数据单独读取自此 AP 详情弹窗。'],'Router đã phản hồi thành công và xác nhận Node hiện không có Client.':['The Router responded successfully and confirmed that this Node has no connected Clients.','路由器已成功响应，并确认此节点当前没有客户端。'],'Ứng dụng không gán Client theo phỏng đoán. Kiểm tra trạng thái đồng bộ hoặc cấu trúc popup của firmware.':['The app does not guess Client assignments. Check synchronization status or the firmware popup structure.','应用不会猜测客户端归属。请检查同步状态或固件弹窗结构。'], 'Controller':['Controller','主控制器'],'Agent':['Agent','子节点'],'Backhaul':['Backhaul','回程链路'],'Link Speed':['Link Speed','连接速率'],'RSSI':['RSSI','信号强度 RSSI'],'SNR':['SNR','信噪比 SNR'],'Access Point':['Access Point','接入点'],'Client':['Client','客户端'],'Clients':['Clients','客户端'],'Operate area':['Operate area','覆盖区域'],'Chưa xác định được Controller trong Topology.':['Controller could not be identified in Topology.','无法在网络拓扑中识别主控制器。'],
+'Không tìm thấy bảng ALL APs trong dữ liệu Topology. Không hiển thị dữ liệu mẫu.':['The Access Points table was not found in Topology data. No sample data is displayed.','网络拓扑数据中未找到接入点表。不会显示模拟数据。'],'Chưa có dữ liệu chi tiết của Node.':['No detailed data for this Node.','暂无此节点的详细数据。'],'● Đọc từ Topology':['● Read from Topology','● 来自网络拓扑'],'Đọc từ Topology':['Read from Topology','来自网络拓扑'],'Chưa xác định Controller':['Controller not identified','未识别主控制器'],'Nguồn: API Topology và GetPopData':['Source: Topology API and GetPopData','数据来源：Topology API 和 GetPopData'],
+'Đang tải…':['Loading…','正在加载…'],'Đã lưu chu kỳ tự động:':['Auto-refresh interval saved:','自动刷新间隔已保存：'],'Chu kỳ hợp lệ từ 10 đến 3600 giây.':['Valid interval: 10 to 3600 seconds.','有效间隔为 10 至 3600 秒。'],'DỮ LIỆU CŨ · KHÔNG TRỰC TUYẾN':['STALE DATA · OFFLINE','数据已过期 · 离线'],'DỮ LIỆU ROUTER · ONLINE':['ROUTER DATA · ONLINE','路由器数据 · 在线'],'CHƯA CÓ DỮ LIỆU':['NO DATA','暂无数据'],'Đã kết nối Router nhưng chưa nhận được dữ liệu API.':['Router connected, but no API data received.','已连接路由器，但尚未收到 API 数据。'],'Hãy đăng nhập Router để bắt đầu đồng bộ Mesh.':['Log in to the Router to start Mesh synchronization.','请登录路由器以开始同步 Mesh。'],'Snapshot không đúng định dạng.':['Snapshot has an invalid format.','Snapshot 格式无效。']
+};
+Object.assign(UI_TEXT,{
+ 'Allocated Address (DHCP)':['Allocated Address (DHCP)','已分配地址（DHCP）'], 'DHCP Server':['DHCP Server','DHCP 服务器'], 'DHCP Binding':['DHCP Binding','DHCP 静态绑定'], 'DHCP Port Control':['DHCP Port Control','DHCP 端口控制'],
+ 'Remaining Lease':['Remaining Lease','剩余租期'], 'Expired Time':['Expired Time','到期时间'], 'Host Name':['Host Name','主机名'], 'MAC Address':['MAC Address','MAC 地址'], 'IP Address':['IP Address','IP 地址'], 'Port':['Port','端口'],
+ 'LAN IP Address':['LAN IP Address','LAN IP 地址'], 'Subnet Mask':['Subnet Mask','子网掩码'], 'DHCP Start IP Address':['DHCP Start IP Address','DHCP 起始 IP 地址'], 'DHCP End IP Address':['DHCP End IP Address','DHCP 结束 IP 地址'],
+ 'ISP DNS':['ISP DNS','运营商 DNS'], 'Primary DNS':['Primary DNS','首选 DNS'], 'Secondary DNS':['Secondary DNS','备用 DNS'], 'Lease Time':['Lease Time','租约时间'], 'Domain Name':['Domain Name','域名'], 'Status:':['Status:','状态：'],
+ 'Enabled':['Enabled','已启用'], 'Disabled':['Disabled','已禁用'], 'On':['On','开启'], 'Off':['Off','关闭'], 'seconds':['seconds','秒'], 'Add DHCP Binding':['Add DHCP Binding','添加 DHCP 绑定'], 'Add Binding':['Add Binding','添加绑定'],
+ 'Name':['Name','名称'], 'Delete':['Delete','删除'], 'Edit':['Edit','编辑'], 'Apply Changes':['Apply Changes','应用更改'], 'Cancel':['Cancel','取消'], 'Add Host Name':['Add Host Name','添加主机名'],
+ 'Apply Domain Name':['Apply Domain Name','应用域名'], 'Apply DNS Server':['Apply DNS Server','应用 DNS 服务器'], 'IPv4 DNS Server 1':['IPv4 DNS Server 1','IPv4 DNS 服务器 1'], 'IPv4 DNS Server 2':['IPv4 DNS Server 2','IPv4 DNS 服务器 2'],
+ 'IPv6 DNS Server 1':['IPv6 DNS Server 1','IPv6 DNS 服务器 1'], 'IPv6 DNS Server 2':['IPv6 DNS Server 2','IPv6 DNS 服务器 2'],
+ 'Changing DNS Server may affect domain name resolution for all devices on this network.':['Changing DNS Server may affect domain name resolution for all devices on this network.','更改 DNS 服务器可能影响网络中所有设备的域名解析。'],
+ 'Changing DNS Server may interrupt Internet access or domain name resolution for devices. Continue?':['Changing DNS Server may interrupt Internet access or domain name resolution for devices. Continue?','更改 DNS 服务器可能中断设备的互联网访问或域名解析。是否继续？'],
+ 'Đang đọc LAN Management…':['Loading LAN Management…','正在读取 LAN 管理…'], 'Some encrypted DHCP fields could not be decoded. Refresh and check the Router session.':['Some encrypted DHCP fields could not be decoded. Refresh and check the Router session.','部分 DHCP 加密字段无法解码。请刷新并检查路由器会话。'], 'Đang đọc DNS Configuration…':['Loading DNS Configuration…','正在读取 DNS 配置…'], 'LAN API chưa sẵn sàng.':['LAN API is not ready.','LAN API 尚未就绪。'], 'DNS API chưa sẵn sàng.':['DNS API is not ready.','DNS API 尚未就绪。'], 'Chưa có Host Name tĩnh.':['No static Host Name entries.','没有静态主机名记录。'], 'Không có DHCP lease.':['No DHCP lease.','没有 DHCP 租约。'], 'Không có dữ liệu DHCP Port Control.':['No DHCP Port Control data.','没有 DHCP 端口控制数据。'], 'Thiết bị không tên':['Unnamed device','未命名设备'],'No DHCP lease.':['No DHCP lease.','没有 DHCP 租约。'], 'No static Host Name entries.':['No static Host Name entries.','没有静态主机名记录。'], 'No DHCP Binding entries.':['No DHCP Binding entries.','没有 DHCP 绑定记录。'], 'No DHCP Port Control data.':['No DHCP Port Control data.','没有 DHCP 端口控制数据。'],
+ 'Router encrypts LAN IP, address range and DNS fields in the response. This beta does not decode these fields.':['Router encrypts LAN IP, address range and DNS fields in the response. This beta does not decode these fields.','路由器响应中的 LAN IP、地址范围和 DNS 字段已加密，此测试版尚未解码。'],
+ 'DHCP Binding supports Add and Delete only. Edit is not available in the captured API.':['DHCP Binding supports Add and Delete only. Edit is not available in the captured API.','根据已捕获的 API，DHCP 绑定仅支持添加和删除，不支持编辑。'],
+ 'Unnamed device':['Unnamed device','未命名设备'], 'Enter Name, IP Address and MAC Address.':['Enter Name, IP Address and MAC Address.','请填写名称、IP 地址和 MAC 地址。'],
+ 'Name':['Name','名称'], 'Example: nas.home':['Example: nas.home','例如：nas.home'], 'seconds':['seconds','秒'], 'Host':['Host','主机'],
+ 'Client':['Client','客户端'], 'Binding':['Binding','绑定'], 'Port':['Port','端口'], 'Status:':['Status:','状态：']
+});
+
+const VI_TEXT={
+ 'Góp ý ứng dụng':'Góp ý ứng dụng','Gửi góp ý, báo lỗi hoặc đề xuất tính năng để cải thiện ZTE Mesh Manager.':'Gửi góp ý, báo lỗi hoặc đề xuất tính năng để cải thiện ZTE Mesh Manager.','Sao chép email':'Sao chép email',
+ 'Đang đọc LAN Management…':'Đang đọc thông tin LAN…',
+ 'Đang đọc DNS Configuration…':'Đang đọc cấu hình DNS…',
+ 'Help support the continued development and maintenance of ZTE Mesh Manager.':'Hãy ủng hộ việc tiếp tục phát triển và bảo trì ZTE Mesh Manager.',
+ 'Support Development':'Ủng hộ phát triển','Support Development ↗':'Ủng hộ phát triển ↗','Support ZTE Mesh Manager':'Ủng hộ ZTE Mesh Manager','How your support helps':'Sự ủng hộ của bạn giúp ích như thế nào','Donations are voluntary. The app remains free and all features are available without donating.':'Đóng góp hoàn toàn tự nguyện. Ứng dụng vẫn miễn phí và mọi tính năng đều sử dụng được mà không cần ủng hộ.','Choose a donation method':'Chọn phương thức ủng hộ','Bank transfer':'Chuyển khoản ngân hàng','E-wallet':'Ví điện tử','Account holder':'Chủ tài khoản','Account number':'Số tài khoản','Payment network':'Mạng thanh toán','Copy account number':'Sao chép số tài khoản','Copy phone number':'Sao chép số điện thoại','Save Vietcombank QR image':'Lưu ảnh QR Vietcombank','Save MoMo QR image':'Lưu ảnh QR MoMo','Back':'Quay lại','Support ZTE Mesh Manager':'Ủng hộ ZTE Mesh Manager','Help us improve compatibility and reliability across more ZTE Mesh devices.':'Giúp cải thiện khả năng tương thích và độ ổn định trên nhiều thiết bị ZTE Mesh hơn.','How your support helps':'Sự ủng hộ của bạn giúp ích như thế nào','Purchase additional ZTE Mesh routers for real-world testing':'Mua thêm Router ZTE Mesh để thử nghiệm thực tế','Test features and identify bugs on physical devices':'Kiểm thử tính năng và tìm lỗi trên thiết bị thực tế','Improve compatibility across models and firmware versions':'Cải thiện khả năng tương thích giữa các model và phiên bản firmware','Maintain and improve the application':'Duy trì và cải thiện ứng dụng','Donations are voluntary. The app remains free and all features are available without donating.':'Đóng góp hoàn toàn tự nguyện. Ứng dụng vẫn miễn phí và mọi tính năng đều sử dụng được mà không cần donate.','Choose a donation method':'Chọn phương thức ủng hộ','Bank transfer':'Chuyển khoản ngân hàng','E-wallet':'Ví điện tử','Account holder':'Chủ tài khoản','Account number':'Số tài khoản','Bank':'Ngân hàng','Payment network':'Mạng thanh toán','Copy account number':'Sao chép số tài khoản',
+ 'Allocated Address (DHCP)':'Địa chỉ được cấp (DHCP)', 'DHCP Server':'Máy chủ DHCP', 'DHCP Binding':'Gán IP tĩnh (DHCP)', 'DHCP Port Control':'Điều khiển cổng DHCP',
+ 'Remaining Lease':'Thời gian thuê còn lại', 'Expired Time':'Thời điểm hết hạn', 'Host Name':'Tên Host', 'MAC Address':'Địa chỉ MAC', 'IP Address':'Địa chỉ IP', 'LAN IP Address':'Địa chỉ IP LAN',
+ 'DHCP Start IP Address':'IP bắt đầu DHCP', 'DHCP End IP Address':'IP kết thúc DHCP', 'ISP DNS':'DNS từ nhà mạng', 'Primary DNS':'DNS chính', 'Secondary DNS':'DNS phụ', 'Lease Time':'Thời hạn cấp IP',
+ 'Status:':'Trạng thái:', 'Enabled':'Đã bật', 'Disabled':'Đã tắt', 'On':'Bật', 'Off':'Tắt', 'seconds':'giây', 'Add DHCP Binding':'Thêm DHCP Binding', 'Add Binding':'Thêm Binding', 'Name':'Tên', 'Edit':'Sửa', 'Apply Changes':'Lưu thay đổi', 'Cancel':'Hủy',
+ 'No DHCP lease.':'No DHCP lease.', 'No static Host Name entries.':'No static Host Name entries.', 'No DHCP Binding entries.':'Chưa có DHCP Binding.', 'No DHCP Port Control data.':'No DHCP Port Control data.',
+ 'Router encrypts LAN IP, address range and DNS fields in the response. This beta does not decode these fields.':'Router mã hóa IP LAN, dải cấp phát và DNS trong response. Beta này chưa giải mã các trường đó.',
+ 'DHCP Binding supports Add and Delete only. Edit is not available in the captured API.':'DHCP Binding chỉ hỗ trợ thêm và xóa theo API đã capture. Không có chức năng sửa.',
+ 'Changing DNS Server may affect domain name resolution for all devices on this network.':'Thay đổi DNS Server có thể ảnh hưởng khả năng phân giải tên miền của toàn bộ thiết bị trong mạng.',
+ 'Changing DNS Server may interrupt Internet access or domain name resolution for devices. Continue?':'Thay đổi DNS Server có thể làm gián đoạn Internet hoặc phân giải tên miền của thiết bị. Bạn muốn tiếp tục?',
+ 'Unnamed device':'Thiết bị không tên', 'Enter Name, IP Address and MAC Address.':'Nhập đủ Name, IP Address và MAC Address.', 'Example: nas.home':'Ví dụ: nas.home',
+ 'Local Network':'Mạng nội bộ',
+  'DNS Configuration':'Cấu hình DNS',
+  'Domain Name':'Tên miền','DNS Server':'Máy chủ DNS','Host Name':'Tên Host',
+  'IPv4 DNS Server 1':'Máy chủ DNS IPv4 1','IPv4 DNS Server 2':'Máy chủ DNS IPv4 2',
+  'IPv6 DNS Server 1':'Máy chủ DNS IPv6 1','IPv6 DNS Server 2':'Máy chủ DNS IPv6 2',
+  'Add Host Name':'Thêm Host Name','IP Address':'Địa chỉ IP',
+  'Apply Domain Name':'Lưu Domain Name','Apply DNS Server':'Lưu DNS Server','Delete':'Xóa', 
+ 'Local Network Status':'Trạng thái mạng nội bộ',
+ 'Status':'Trạng thái',
+ 'WLAN Status':'Trạng thái WLAN',
+ 'LAN Information':'Thông tin cổng LAN',
+ 'WLAN Client Status':'Thiết bị kết nối WLAN',
+ 'LAN Client Status':'Thiết bị kết nối LAN',
+ 'Updated:':'Cập nhật:',
+ 'Channel':'Kênh',
+ 'Security:':'Bảo mật:',
+ 'Packets RX/TX:':'Gói tin nhận/gửi:',
+ 'Bytes RX/TX:':'Byte nhận/gửi:',
+ 'IP:':'IP:',
+ 'IPv6:':'IPv6:',
+ 'MAC:':'MAC:',
+ 'No Link':'Mất kết nối',
+ 'ON':'BẬT',
+ 'OFF':'TẮT',
+ 'UP':'Đang kết nối',
+ 'Port':'Cổng',
+ 'Client':'Thiết bị',
+ 'SSID':'SSID',
+ 'WLAN':'WLAN',
+ 'LAN':'LAN',
+ 'Giao diện / Appearance':'Giao diện',
+ 'Sáng / Light':'Sáng',
+ 'Tối / Dark':'Tối',
+ 'Đen AMOLED / AMOLED black':'Đen AMOLED',
+
+'Connect / log in to Router ↗':'Kết nối / đăng nhập Router ↗',
+
+'NODE INFORMATION':'THÔNG TIN NODE',
+'Access Point':'Điểm truy cập',
+'Information not loaded.':'Chưa tải thông tin.',
+'No command sent.':'Chưa gửi lệnh.',
+'Loading…':'Đang tải…',
+'Router DATA · ONLINE':'DỮ LIỆU ROUTER · TRỰC TUYẾN',
+'ROUTER DATA · ONLINE':'DỮ LIỆU ROUTER · TRỰC TUYẾN',
+'Details ↗':'Chi tiết ↗',
+'Refresh':'Tải lại',
+'Dashboard':'Tổng quan',
+'Topology':'Sơ đồ kết nối',
+'Clients':'Thiết bị',
+'Tools':'Công cụ',
+'Controller Bridge':'Controller mode',
+'Link Speed':'Tốc độ liên kết',
+'Operate area':'Khu vực hoạt động',
+'Connected devices':'Thiết bị đang kết nối',
+'Network devices':'Thiết bị mạng'
+};
+// English-origin labels can appear in older/static fragments or generated cards.
+Object.assign(UI_TEXT,{
+'DNS Configuration':['DNS Configuration','DNS 配置'],
+'Domain Name':['Domain Name','域名'],
+'DNS Server':['DNS Server','DNS 服务器'],
+'Host Name':['Host Name','主机名'],
+'IPv4 DNS Server 1':['IPv4 DNS Server 1','IPv4 DNS 服务器 1'],
+'IPv4 DNS Server 2':['IPv4 DNS Server 2','IPv4 DNS 服务器 2'],
+'IPv6 DNS Server 1':['IPv6 DNS Server 1','IPv6 DNS 服务器 1'],
+'IPv6 DNS Server 2':['IPv6 DNS Server 2','IPv6 DNS 服务器 2'],
+'Add Host Name':['Add Host Name','添加主机名'],
+'IP Address':['IP Address','IP 地址'],
+ 'Apply Domain Name':['Apply Domain Name','应用域名'],
+ 'Apply DNS Server':['Apply DNS Server','应用 DNS 服务器'],
+ 'Delete':['Delete','删除'],
+'Device Status':['Device Status','设备状态'],
+'System Information':['System Information','系统信息'],
+'Connect / log in to Router ↗':['Connect / log in to Router ↗','连接 / 登录路由器 ↗'],
+
+'NODE INFORMATION':['NODE INFORMATION','节点信息'],
+'Information not loaded.':['Information not loaded.','信息尚未加载。'],
+'No command sent.':['No command sent.','尚未发送命令。'],
+'Connected devices':['Connected devices','已连接设备'],
+'Network devices':['Network devices','网络设备'],
+'Không có thông tin đăng nhập đã lưu':['No saved login information','没有已保存的登录信息'],
+'cần đăng nhập thủ công':['manual login required','需要手动登录'],
+'Last read:No data.':['Last read: No data.','最近读取：无数据。'],
+'Not read from Router.':['Not read from Router.','尚未从路由器读取。'],
+'Unavailable':['Unavailable','不可用'],'Not synchronized':['Not synchronized','未同步'],'IP —':['IP —','IP —'],
+'Not synchronized':['Not synchronized','未同步'],
+'Filter':['Filter','筛选'],
+'Band':['Band','频段'],
+'AP':['Access Point','接入点'],
+'Connection':['Connection','连接方式'],
+'RSSI quality':['RSSI quality','RSSI 信号质量']
+});
+const TECH_VI=[[/\bAll Access Points\b/g,'Tất cả điểm truy cập'],[/\bALL APs?\b/g,'Tất cả điểm truy cập'],[/\bController Bridge\b/g,'Controller mode'],[/\bController mode\b/g,'Chế độ bộ điều khiển'],[/\bController\b/g,'Bộ điều khiển'],[/\bBackhaul\b/g,'Loại kết nối'],[/\bLink Speed\b/g,'Tốc độ kết nối'],[/\bETH\b/g,'Cáp LAN'],[/\bTopology\b/g,'Sơ đồ kết nối'],[/\bAccess Points?\b/g,'Điểm truy cập'],[/\bClients?\b/g,'Thiết bị'],[/\bOperate area\b/g,'Khu vực hoạt động'],[/\bWLAN Status\b/g,'Trạng thái WLAN'],[/\bWLAN Client Status\b/g,'Thiết bị kết nối WLAN'],[/\bLAN Client Status\b/g,'Thiết bị kết nối LAN'],[/\bLAN Information\b/g,'Thông tin cổng LAN'],[/\bLocal Network Status\b/g,'Trạng thái mạng nội bộ'],[/\bLocal Network\b/g,'Mạng nội bộ'],[/\bChannel\b/g,'Kênh'],[/\bSecurity\b/g,'Bảo mật'],[/\bPackets RX\/TX\b/g,'Gói tin nhận/gửi'],[/\bBytes RX\/TX\b/g,'Byte nhận/gửi'],[/\bNo Link\b/g,'Mất kết nối'],[/\bPort\b/g,'Cổng'],[/\bUpdated\b/g,'Cập nhật']];
+const TECH_ZH=[[/\bController\b/g,'主控制器'],[/\bAgent\b/g,'子节点'],[/\bBackhaul\b/g,'回程链路'],[/\bLink Speed\b/g,'连接速率'],[/\bAccess Point\b/g,'接入点'],[/\bClients?\b/g,'客户端'],[/\bOperate area\b/g,'覆盖区域'],[/\bWi-Fi\b/g,'无线网络'],[/\bBridge Mode\b/g,'桥接模式'],[/\bRouter Mode\b/g,'路由模式'],[/\bFirmware\b/g,'固件'],[/\bMemory\b/g,'内存'],[/\bCPU Usage\b/g,'CPU 使用率'],[/\bMemory Usage\b/g,'内存使用率'],[/\bSystem Up Time\b/g,'系统运行时间']];
+const originalTextNodes=new WeakMap();
+function localizeAutoStatus(status, time, kind, lang){
+ const map={
+  'Tự đăng nhập thành công · dữ liệu vừa đồng bộ':['Automatic login successful · data synchronized','自动登录成功 · 数据已同步'],
+  'Đăng nhập thành công · dữ liệu vừa đồng bộ':['Login successful · data synchronized','登录成功 · 数据已同步'],
+  'Đã chuyển sang hệ Router mới · dữ liệu vừa đồng bộ':['Switched to a new Router · data synchronized','已切换到新路由器 · 数据已同步'],
+  'Online · dữ liệu vừa đồng bộ':['Online · data synchronized','在线 · 数据已同步'],
+  'Đang tự đăng nhập và đồng bộ Router…':['Automatically logging in and synchronizing Router…','正在自动登录并同步路由器…'],
+  'Đang khởi tạo phiên và xác thực với Router…':['Creating session and authenticating with Router…','正在创建会话并验证路由器…'],
+  'Chưa đăng nhập Router':['Router not logged in','尚未登录路由器'],
+  'Đang kiểm tra phiên Router…':['Checking Router session…','正在检查路由器会话…'],
+  'Chưa có phiên Router':['No Router session','没有路由器会话'],
+  'Phiên Router hết hạn · đang thử đăng nhập lại…':['Router session expired · retrying login…','路由器会话已过期 · 正在尝试重新登录…'],
+  'Đã đăng xuất Router':['Logged out from Router','已退出路由器登录'],
+  'Đang đăng xuất…':['Logging out…','正在退出登录…']
+ };
+ let phrase=String(status||'').trim();
+ if(lang!=='vi'){
+   const exact=map[phrase];
+   if(exact) phrase=exact[lang==='zh-CN'?1:0];
+   else {
+     const prefix=Object.keys(map).sort((a,b)=>b.length-a.length).find(k=>phrase.startsWith(k+' ·'));
+     if(prefix) phrase=map[prefix][lang==='zh-CN'?1:0]+phrase.slice(prefix.length);
+     else if(phrase.startsWith('Không đồng bộ được Router:')) phrase=(lang==='zh-CN'?'无法同步路由器：':'Could not synchronize Router:')+phrase.slice('Không đồng bộ được Router:'.length);
+     else if(phrase.startsWith('Tự đăng nhập thất bại:')) phrase=(lang==='zh-CN'?'自动登录失败：':'Automatic login failed:')+phrase.slice('Tự đăng nhập thất bại:'.length);
+     else if(phrase.startsWith('Không có thông tin đăng nhập đã lưu')) phrase=(lang==='zh-CN'?'没有已保存的登录信息':'No saved login information')+phrase.slice('Không có thông tin đăng nhập đã lưu'.length).replace('cần đăng nhập thủ công',lang==='zh-CN'?'需要手动登录':'manual login required').replace('Last read:No data.','Last read: No data.').replace(' · Lần đọc gần nhất: ',' · '+(lang==='zh-CN'?'最近读取：':'Last read: '));
+   }
+ } else if(phrase==='Online · dữ liệu vừa đồng bộ') phrase='Trực tuyến · dữ liệu vừa đồng bộ';
+ const suffix=kind==='notice'?(lang==='zh-CN'?' · 最近读取：':lang==='en'?' · Last read:':' · Lần đọc gần nhất:'):(lang==='zh-CN'?' · 读取时间：':lang==='en'?' · Read:':' · Lần đọc:');
+ return phrase+(time?suffix+time+(kind==='notice'?'.':''):'');
+}
+function translateTextValue(original,lang){let value=original.trim();if(!value)return original;
+ // Handle complete dynamic summaries BEFORE generic phrase substitution. This is
+ // important: replacing only the prefix would otherwise leave Vietnamese suffixes.
+ // Dashboard synchronization summary now contains only AP / Agent / Client counts.
+ // Translate status lines coming from Kotlin, preserving timestamps and URLs.
+ const statusPrefixes=['Tự đăng nhập thành công · dữ liệu vừa đồng bộ','Đăng nhập thành công · dữ liệu vừa đồng bộ','Đã chuyển sang hệ Router mới · dữ liệu vừa đồng bộ','Online · dữ liệu vừa đồng bộ','Trực tuyến · dữ liệu vừa đồng bộ','Đang tự đăng nhập và đồng bộ Router…','Đang khởi tạo phiên và xác thực với Router…','Chưa đăng nhập Router','Đang kiểm tra phiên Router…','Chưa có phiên Router','Phiên Router hết hạn · đang thử đăng nhập lại…','Đã đăng xuất Router'];
+ if(lang!=='vi')for(const prefix of statusPrefixes){if(value===prefix||value.startsWith(prefix+' ·')){const tail=value.slice(prefix.length);return localizeAutoStatus(prefix,'','',lang)+tail.replace(' · Lần đọc: ',lang==='zh-CN'?' · 读取时间：':' · Read: ').replace(' · Lần đọc gần nhất: ',lang==='zh-CN'?' · 最近读取：':' · Last read: ');}}
+ // Generic exact and embedded labels follow only after structured dynamic strings.
+ if(lang!=='vi'){let combined=original;for(const [source,pair] of Object.entries(UI_TEXT).sort((a,b)=>b[0].length-a[0].length)){if(combined.includes(source)&&Array.isArray(pair))combined=combined.split(source).join(lang==='en'?pair[0]:pair[1]);}if(combined!==original)return combined;}if(lang==='vi'&&Object.prototype.hasOwnProperty.call(VI_TEXT,value))return original.replace(value,VI_TEXT[value]);const item=UI_TEXT[value];if(item){let translated=lang==='en'?item[0]:lang==='zh-CN'?item[1]:value;if(lang==='vi')for(const [re,to] of TECH_VI)translated=translated.replace(re,to);return original.replace(value,translated);}
+ // Dynamic counters and status summaries are generated from live Router data,
+ // so translate their stable labels without changing device names, IPs or timestamps.
+ m=value.match(/^(\d+) thiết bị$/i);if(m)return lang==='vi'?value:lang==='zh-CN'?`${m[1]} 个设备`:`${m[1]} devices`;
+ m=value.match(/^(\d+) thiết bị · dữ liệu đọc từ popup chi tiết của Node$/i);if(m)return lang==='vi'?value:lang==='zh-CN'?`${m[1]} 个设备 · 数据读取自此节点详情弹窗`:`${m[1]} devices · data read from this Node detail popup`;
+ m=value.match(/^(\d+) Client(?:s)?(?: · theo Topology)?$/i);if(m){const suffix=value.includes('theo Topology');const n=m[1];return lang==='vi'?`${n} thiết bị${suffix?' · theo Sơ đồ kết nối':''}`:lang==='zh-CN'?`${n} 个客户端${suffix?' · 来自网络拓扑':''}`:`${n} Client${Number(n)===1?'':'s'}${suffix?' · from Topology':''}`;}
+ m=value.match(/^(\d+) Access Point$/i);if(m)return lang==='vi'?`${m[1]} điểm truy cập`:lang==='zh-CN'?`${m[1]} 个接入点`:`${m[1]} Access Point${Number(m[1])===1?'':'s'}`;
+ m=value.match(/^(\d+) Agent$/i);if(m)return lang==='vi'?`${m[1]} Agent`:lang==='zh-CN'?`${m[1]} 个子节点`:`${m[1]} Agent${Number(m[1])===1?'':'s'}`;
+ if(lang==='vi'){let localized=value;for(const [re,to] of TECH_VI)localized=localized.replace(re,to);return original.replace(value,localized);}
+ let translated=value;
+ for(const [pattern,replacement] of Object.entries(UI_TEXT)){if(value===pattern){translated=lang==='en'?replacement[0]:replacement[1];break;}}
+ if(translated===value){if(lang==='zh-CN'){for(const [re,to] of TECH_ZH)translated=translated.replace(re,to);}else if(lang==='en'){translated=translated.replace(/(\d+) Client\b/g,'$1 Clients').replace(/(\d+) Agent\b/g,'$1 Agents');}}
+ return original.replace(value,translated);
+}
+function translateSubtree(root,lang){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(node.parentElement?.closest('script,style,input,textarea,[data-no-translate],.tree-client b'))continue;if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);const original=originalTextNodes.get(node);node.nodeValue=translateTextValue(original,lang);}
+ const attrs=['placeholder','aria-label','title'];root.querySelectorAll?.('*').forEach(el=>attrs.forEach(attr=>{if(!el.hasAttribute(attr))return;const key='data-original-'+attr;if(!el.hasAttribute(key))el.setAttribute(key,el.getAttribute(attr));const original=el.getAttribute(key);const mapped=UI_TEXT[original];if(mapped)el.setAttribute(attr,lang==='en'?mapped[0]:lang==='zh-CN'?mapped[1]:original);}));}
+// Keep the source-language text separately from the currently displayed translation.
+// Drain pending DOM changes before switching, then pause observation while restoring
+// source text and applying the new locale. This prevents rapid language changes from
+// treating a previous translation as the new source string.
+const translationWrites=new WeakSet();
+function processLanguageMutations(records,lang){
+ for(const record of records){
+  if(record.type==='characterData'){
+   const node=record.target;
+   if(node.parentElement?.closest('[data-no-translate]'))continue;
+   if(translationWrites.has(node)){translationWrites.delete(node);continue;}
+   // translateSubtree() may have translated a newly inserted node before this
+   // observer callback runs. Do not overwrite its canonical source with that result.
+   if(originalTextNodes.has(node)&&node.nodeValue===translateTextValue(originalTextNodes.get(node),lang))continue;
+   const source=node.nodeValue;
+   originalTextNodes.set(node,source);
+   const translated=translateTextValue(source,lang);
+   if(source!==translated){translationWrites.add(node);node.nodeValue=translated;}
+   continue;
+  }
+  for(const node of record.addedNodes){
+   if(node.nodeType===Node.ELEMENT_NODE)translateSubtree(node,lang);
+   else if(node.nodeType===Node.TEXT_NODE){
+    if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
+    const translated=translateTextValue(originalTextNodes.get(node),lang);
+    if(node.nodeValue!==translated){translationWrites.add(node);node.nodeValue=translated;}
+   }
+  }
+ }
+}
+const languageObserver=new MutationObserver(records=>{
+ let lang='vi';try{lang=localStorage.getItem('zmm.language')||'vi'}catch(_){}
+ processLanguageMutations(records,lang);
+});
+languageObserver.observe(document.body,{childList:true,characterData:true,subtree:true});
+function applyLanguage(lang){
+ const chosen=TAB_LABELS[lang]?lang:'vi';
+ // Preserve any source text changes that have not yet reached the observer callback.
+ processLanguageMutations(languageObserver.takeRecords(),(function(){try{return localStorage.getItem('zmm.language')||'vi'}catch(_){return 'vi'}})());
+ languageObserver.disconnect();
+ // Restore every tracked text node before translating. This makes VI -> EN -> ZH -> VI
+ // deterministic even when the same DOM nodes are reused by render functions.
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode()))if(originalTextNodes.has(node))node.nodeValue=originalTextNodes.get(node);
+ document.documentElement.lang=chosen;
+ translateSubtree(document.body,chosen);
+ // Tab captions have a dedicated dictionary; always retain Vietnamese as their source.
+ document.querySelectorAll('[data-tab]').forEach(el=>{
+  const source=TAB_LABELS.vi[el.dataset.tab]||el.textContent;
+  el.textContent=TAB_LABELS[chosen][el.dataset.tab]||source;
+  if(el.firstChild&&el.firstChild.nodeType===Node.TEXT_NODE)originalTextNodes.set(el.firstChild,source);
+ });
+ document.querySelectorAll('.language-picker [data-lang]').forEach(b=>b.classList.toggle('selected',b.dataset.lang===chosen));
+ try{localStorage.setItem('zmm.language',chosen)}catch(_){}
+ Object.entries(FILTER_OPTION_LABELS).forEach(([id,options])=>{const select=document.getElementById(id);if(!select)return;Array.from(select.options).forEach(opt=>{const labels=options[opt.value];if(labels)opt.textContent=labels[chosen==='en'?1:chosen==='zh-CN'?2:0];});});
+ document.querySelectorAll('.filter-picker-trigger').forEach(b=>updateFilterPickerTrigger(b.id.replace(/Trigger$/,''),chosen));
+ updateThemePickerLabel();
+ try{if(window.AndroidApp&&AndroidApp.setUiLanguage)AndroidApp.setUiLanguage(chosen)}catch(_){}
+ languageObserver.observe(document.body,{childList:true,characterData:true,subtree:true});
+}
+let initialSetupLanguage='vi';
+let initialSetupRouter='HV3601P_V93_FPT';
+function chooseInitialLanguage(lang){
+ initialSetupLanguage=TAB_LABELS[lang]?lang:'vi';
+ applyLanguage(initialSetupLanguage);
+ ['vi','en','zh-CN'].forEach(k=>{const el=document.getElementById(k==='vi'?'setupLangVi':k==='en'?'setupLangEn':'setupLangZh');if(el)el.classList.toggle('selected',k===initialSetupLanguage);});
+}
+function chooseInitialRouter(model){
+ initialSetupRouter=model==='F6601P_VT9310P2N7'?'F6601P_VT9310P2N7':'HV3601P_V93_FPT';
+ document.getElementById('setupRouterHv')?.classList.toggle('selected',initialSetupRouter==='HV3601P_V93_FPT');
+ document.getElementById('setupRouterF')?.classList.toggle('selected',initialSetupRouter==='F6601P_VT9310P2N7');
+}
+function completeInitialSetup(){
+ try{
+  if(window.AndroidApp&&AndroidApp.completeInitialSetup){
+   AndroidApp.completeInitialSetup(initialSetupLanguage,initialSetupRouter);
+  }else{
+   applyLanguage(initialSetupLanguage);
+  }
+  localStorage.setItem('zmm.languageConfirmed','1');
+  const gate=document.getElementById('languageGate');if(gate)gate.classList.remove('show');
+  if(window.refreshSnapshot)refreshSnapshot();
+ }catch(e){alert('Không lưu được thiết lập ban đầu: '+e.message);}
+}
+function chooseLanguage(lang){applyLanguage(lang);try{localStorage.setItem('zmm.languageConfirmed','1')}catch(_){}const gate=document.getElementById('languageGate');if(gate)gate.classList.remove('show');if(window.refreshSnapshot)refreshSnapshot();}
+function initLanguage(){
+ let lang='vi',confirmed=false;try{lang=localStorage.getItem('zmm.language')||'vi';confirmed=localStorage.getItem('zmm.languageConfirmed')==='1'}catch(_){}
+ let firstSetup=false;try{firstSetup=!!(window.AndroidApp&&AndroidApp.isInitialSetupRequired&&AndroidApp.isInitialSetupRequired())}catch(_){}
+ if(firstSetup){
+  initialSetupLanguage='vi';initialSetupRouter='HV3601P_V93_FPT';
+  applyLanguage('vi');chooseInitialLanguage('vi');chooseInitialRouter(initialSetupRouter);
+  const gate=document.getElementById('languageGate');if(gate)gate.classList.add('show');
+ }else{
+  applyLanguage(lang);
+  if(!confirmed){const gate=document.getElementById('languageGate');if(gate)gate.classList.add('show');}
+ }
+}
+function applyLiveStatusColors(hasData,stale){
+ const light=document.documentElement.dataset.theme==='light';
+ const colors=light
+  ?{online:'#059669',stale:'#b45309',notice:'#475569'}
+  :{online:'#34d399',stale:'#fbbf24',notice:'#94a3b8'};
+ const badge=document.getElementById('liveBadge');
+ const notice=document.getElementById('liveNotice');
+ const hero=document.getElementById('heroCard');
+ const stateClass=hasData?(stale?'status-stale':'status-online'):'status-empty';
+ if(badge){
+  badge.classList.remove('status-online','status-stale','status-empty');
+  badge.classList.add(stateClass);
+  badge.style.color=hasData?(stale?colors.stale:colors.online):colors.stale;
+ }
+ if(notice){
+  notice.classList.toggle('is-stale',!!stale);
+  notice.classList.toggle('is-online',!!(hasData&&!stale));
+  notice.style.color=stale?colors.stale:colors.notice;
+ }
+ if(hero){
+  hero.classList.remove('is-online','is-stale','is-empty');
+  hero.classList.add(hasData?(stale?'is-stale':'is-online'):'is-empty');
+ }
+}
+function currentTheme(){let theme='light';try{theme=localStorage.getItem('zmm.theme')||'light'}catch(_){}return ['light','dark','amoled'].includes(theme)?theme:'light';}
+function updateThemePickerLabel(){const el=document.getElementById('themePickerValue');if(!el)return;const lang=currentLanguage(),theme=currentTheme();const labels={light:['Sáng','Light','浅色'],dark:['Tối','Dark','深色'],amoled:['Đen AMOLED','AMOLED black','AMOLED 黑色']};el.textContent=labels[theme][lang==='en'?1:lang==='zh-CN'?2:0];}
+function openThemePicker(){try{if(window.AndroidApp&&AndroidApp.showThemePicker)AndroidApp.showThemePicker(currentTheme());}catch(_){}}
+function setTheme(theme){
+ const chosen=['light','dark','amoled'].includes(theme)?theme:'light';
+ document.documentElement.dataset.theme=chosen;
+ try{localStorage.setItem('zmm.theme',chosen)}catch(_){}
+ updateThemePickerLabel();
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute('content',chosen==='light'?'#ffffff':chosen==='amoled'?'#000000':'#0f172a');
+ let hasData=false,stale=false;
+ try{hasData=!!(window.AndroidApp&&AndroidApp.getSnapshotJson&&AndroidApp.getSnapshotJson());stale=!!(window.AndroidApp&&AndroidApp.isSnapshotStale&&AndroidApp.isSnapshotStale());}catch(_){}
+ applyLiveStatusColors(hasData,stale);
+}
+function initTheme(){
+ let theme='light';try{theme=localStorage.getItem('zmm.theme')||'light'}catch(_){}
+ setTheme(theme);
+}
+function initAppVersion(){
+ const el=document.getElementById('appVersion');
+ try{if(el&&window.AndroidApp&&AndroidApp.getAppVersion){const version=AndroidApp.getAppVersion();if(version)el.textContent=version;}}catch(_){}
+}
+initAppVersion();
+initTheme();
+initLanguage();
+updateRouterIdentity();
+updateAuthControls();
+loadRefreshInterval();setInterval(()=>{if(document.visibilityState==='visible')refreshSnapshot();},3000);window.addEventListener('pageshow',refreshSnapshot);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSnapshot();});refreshSnapshot();
+document.addEventListener('DOMContentLoaded',initFilterPickers);
+</script>
+</body>
+</html>
