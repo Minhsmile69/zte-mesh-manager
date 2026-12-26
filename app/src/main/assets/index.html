@@ -2204,7 +2204,7 @@ html[data-theme="amoled"] #home .tether-mini-flow {
     <div class="brand-meta">
       <div class="brand">
         <span class="brand-title">ZTE F6601P</span>
-        <span class="brand-row"><span class="brand-title">Manager</span><span class="app-version" id="appVersion">v0.8.8</span></span>
+        <span class="brand-row"><span class="brand-title">Manager</span><span class="app-version" id="appVersion">v1</span></span>
       </div>
       <div class="sub" id="routerIdentity">HV3601P v9.3 · Controller mode</div>
     </div>
@@ -3551,7 +3551,7 @@ function initTheme(){
 }
 function initAppVersion(){
  const el=document.getElementById('appVersion');
- try{if(el&&window.AndroidApp&&AndroidApp.getAppVersion){const version=AndroidApp.getAppVersion();if(version)el.textContent=version;}}catch(_){}
+ if(el)el.textContent='v1';
 }
 initAppVersion();
 initTheme();
