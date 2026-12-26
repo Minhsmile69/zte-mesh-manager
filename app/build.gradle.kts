@@ -4,14 +4,14 @@ plugins {
 }
 
 android {
-    namespace = "com.ztemeshmanager.app"
+    namespace = "com.minhsmile05.ztef6601pmanager"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.ztemeshmanager.app"
+        applicationId = "com.minhsmile05.ztef6601pmanager"
         minSdk = 23
         targetSdk = 35
         versionCode = 114
-        versionName = "0.8.8"
+        versionName = "1.0"
     }
 
     // Keep Java and Kotlin bytecode targets aligned for Newly's release build.
