@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.minhsmile05.ztef6601pmanager"
+    namespace = "com.ztemeshmanager.app"
     compileSdk = 35
     defaultConfig {
         applicationId = "com.minhsmile05.ztef6601pmanager"
